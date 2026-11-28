@@ -12,6 +12,7 @@ set(CR_IMPLEMENTATION
     ${root}/source/AppConfig.ixx
     ${root}/source/ArcadeModeHUD.ixx
     ${root}/source/ArcadeModeSaveInfo.ixx
+    ${root}/source/ArcadeModeStructures.ixx
     ${root}/source/ArcadeRecords.ixx
     ${root}/source/BuildingButtonControl.ixx
     ${root}/source/BuildingHUD.ixx
@@ -77,6 +78,7 @@ set(CR_IMPLEMENTATION
     ${root}/source/StarHUD.ixx
     ${root}/source/StoryModeHUD.ixx
     ${root}/source/StoryModeSaveInfo.ixx
+    ${root}/source/StoryModeStructures.ixx
     ${root}/source/StoryRecords.ixx
     ${root}/source/TileSelector.ixx
     ${root}/source/TimeDisplay.ixx
