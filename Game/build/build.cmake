@@ -79,6 +79,7 @@ set(CR_IMPLEMENTATION
     ${root}/source/StoryModeHUD.ixx
     ${root}/source/StoryModeSaveInfo.ixx
     ${root}/source/StoryModeStructures.ixx
+    ${root}/source/StoryModeView.ixx
     ${root}/source/StoryRecords.ixx
     ${root}/source/TileSelector.ixx
     ${root}/source/TimeDisplay.ixx

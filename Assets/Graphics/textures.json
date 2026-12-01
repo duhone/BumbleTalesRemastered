@@ -235,6 +235,12 @@
             "name": "ShopStarMeterIndicator",
             "path": "Graphics/Textures/Shop/StarMeterIndicator.webp"
         },{
+            "name": "ShopTouchToEnterShop",
+            "path": "Graphics/Textures/Shop/TouchToEnterShop.webp"
+        },{
+            "name": "StoryModeBG",
+            "path": "Graphics/Textures/StoryMode/StoryModeBG.webp"
+        },{
             "name": "StoryModeBuildingHUDAnim1",
             "path": "Graphics/Textures/StoryMode/BuildingHUDAnim1.webp"
         },{
@@ -280,11 +286,17 @@
             "name": "StoryModeHUD",
             "path": "Graphics/Textures/StoryMode/StoryModeHUD.webp"
         },{
+            "name": "StoryModeHUDTop",
+            "path": "Graphics/Textures/StoryMode/HUDTop.webp"
+        },{
             "name": "StoryModeMaxTag",
             "path": "Graphics/Textures/StoryMode/MaxTag.webp"
         },{
             "name": "StoryModeNoMovesCover",
             "path": "Graphics/Textures/StoryMode/NoMovesCover.webp"
+        },{
+            "name": "StoryModePause",
+            "path": "Graphics/Textures/StoryMode/Pause.webp"
         },{
             "name": "StoryModeResourceBar1",
             "path": "Graphics/Textures/StoryMode/ResourceBar1.webp"

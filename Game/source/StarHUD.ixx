@@ -60,16 +60,16 @@ namespace cg      = CR::Game;
 using namespace CR::Engine::Core::Literals;
 
 cg::StarHUD::StarHUD() {
-	SetSpriteAndBounds(0, 0, "StoryModeStarHUD"_hash64, 90);
+	SetSpriteAndBounds(0, 0, "StoryModeStarHUD"_hash64, 10);
 
 	cegraph::Sprites::Create("StoryModeStarHUDAnim"_hash64, starSprite);
-	cegraph::Sprites::SetZOrders(starSprite, 80);
+	cegraph::Sprites::SetZOrders(starSprite, 20);
 
-	numberFont = new NumberFont("StoryModeFont_StarHUD"_hash64, 70);
+	numberFont = new NumberFont("StoryModeFont_StarHUD"_hash64, 30);
 	m_numStars = 0;
 
 	cegraph::Sprites::Create("StoryModeMaxTag"_hash64, maxTag);
-	cegraph::Sprites::SetZOrders(maxTag, 80);
+	cegraph::Sprites::SetZOrders(maxTag, 20);
 
 	maxedOut = false;
 }

@@ -391,6 +391,16 @@
             "frame_rate": "FPS10",
             "looping": true
         },{
+            "name": "ShopTouchToEnterShop",
+            "texture": "ShopTouchToEnterShop",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "StoryModeBG",
+            "texture": "StoryModeBG",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
             "name": "StoryModeBuildingHUDAnim1",
             "texture": "StoryModeBuildingHUDAnim1",
             "frame_rate": "FPS15",
@@ -466,6 +476,11 @@
             "frame_rate": "FPS0",
             "looping": true
         },{
+            "name": "StoryModeHUDTop",
+            "texture": "StoryModeHUDTop",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
             "name": "StoryModeMaxTag",
             "texture": "StoryModeMaxTag",
             "frame_rate": "FPS0",
@@ -473,6 +488,11 @@
         },{
             "name": "StoryModeNoMovesCover",
             "texture": "StoryModeNoMovesCover",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "StoryModePause",
+            "texture": "StoryModePause",
             "frame_rate": "FPS0",
             "looping": true
         },{

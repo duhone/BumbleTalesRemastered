@@ -54,7 +54,7 @@ cg::SplashScreenMenuView::SplashScreenMenuView() {
 	tandemSound = ceaud::SoundFX::GetHandle("tanlogo"_hash64);
 	ceaud::SoundFX::Play(tandemSound);
 
-	m_splashScreen = new SplashScreen("MenuSplash"_hash64, c_splashScreenDelayTime, 1000);
+	m_splashScreen = new SplashScreen("MenuSplash"_hash64, c_splashScreenDelayTime, 0);
 	m_splashScreen->SplashFinished += CR::Utility::Delegate(this, &SplashScreenMenuView::OnSplashScreen1Done);
 	m_splashScreen->StartSplash();
 }

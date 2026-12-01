@@ -37,6 +37,9 @@
                 "name" : "leaves2",
                 "path" : "Audio/FX/leaves2.flac"
             }, {
+                "name" : "levelupfanfare",
+                "path" : "Audio/FX/levelupfanfare.flac"
+            }, {
                 "name" : "mpiece",
                 "path" : "Audio/FX/mpiece.flac"
             }, {

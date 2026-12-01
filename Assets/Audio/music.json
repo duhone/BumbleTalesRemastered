@@ -6,6 +6,12 @@
             }, {
                 "name" : "bgmScrapbook",
                 "path" : "Audio/Music/BGM_Scrapbook.flac"
+            }, {
+                "name" : "bgmStory1",
+                "path" : "Audio/Music/BGM_Story1.flac"
+            }, {
+                "name" : "bgmStory2",
+                "path" : "Audio/Music/BGM_Story2.flac"
             }
         ]
 }

@@ -55,8 +55,10 @@ module :private;
 namespace cegraph = CR::Engine::Graphics;
 namespace cg      = CR::Game;
 
-cg::SplashScreen::SplashScreen(uint64_t splashAsset, float delayTime, [[maybe_unused]] int zPos) {
+cg::SplashScreen::SplashScreen(uint64_t splashAsset, float delayTime, int zPos) {
 	cegraph::Sprites::Create(splashAsset, splashSprite);
+	cegraph::Sprites::SetZOrders(splashSprite, (uint8_t)zPos);
+	cegraph::Sprites::SetVisibilities(splashSprite, false);
 	SetSplashFrame(0, delayTime);
 	m_running = false;
 	isFade    = false;
@@ -96,13 +98,11 @@ void cg::SplashScreen::Update() {
 }
 
 void cg::SplashScreen::Render() {
-	if(!m_running) return;
-
-	// if(m_delayTime > 0) splashSprite->Render();
+	cegraph::Sprites::SetVisibilities(splashSprite, m_running && m_delayTime > 0);
 }
 
 void cg::SplashScreen::ForceRender() {
-	// splashSprite->Render();
+	cegraph::Sprites::SetVisibilities(splashSprite, true);
 }
 
 void cg::SplashScreen::SetPosition(float xLoc, float yLoc) {
