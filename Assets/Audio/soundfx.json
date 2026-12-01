@@ -1,6 +1,9 @@
 {
     "soundfx" : [
             {
+                "name" : "ArcadeReady",
+                "path" : "Audio/FX/ArcadeReady.flac"
+            }, {
                 "name" : "brick1",
                 "path" : "Audio/FX/brick1.flac"
             }, {
