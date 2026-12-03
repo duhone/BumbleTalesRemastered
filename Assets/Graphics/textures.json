@@ -22,6 +22,18 @@
             "name": "ArcadeModeTimeTag",
             "path": "Graphics/Textures/ArcadeMode/TimeTag.webp"
         },{
+            "name": "CharacterBonusMenuButton_Close",
+            "path": "Graphics/Textures/CharacterBonusMenu/Button_Close.webp"
+        },{
+            "name": "CharacterBonusMenuCharacterActive",
+            "path": "Graphics/Textures/CharacterBonusMenu/CharacterActive.webp"
+        },{
+            "name": "CharacterBonusMenuCharacterBonusBase",
+            "path": "Graphics/Textures/CharacterBonusMenu/CharacterBonusBase.webp"
+        },{
+            "name": "CharacterBonusMenuCharacterDim1",
+            "path": "Graphics/Textures/CharacterBonusMenu/CharacterDim1.webp"
+        },{
             "name": "HelpButton_HowToPlay2",
             "path": "Graphics/Textures/InfoHelp/Button_HowToPlay2.webp"
         },{

@@ -36,6 +36,26 @@
             "frame_rate": "FPS0",
             "looping": true
         },{
+            "name": "CharacterBonusMenuButton_Close",
+            "texture": "CharacterBonusMenuButton_Close",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "CharacterBonusMenuCharacterActive",
+            "texture": "CharacterBonusMenuCharacterActive",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "CharacterBonusMenuCharacterBonusBase",
+            "texture": "CharacterBonusMenuCharacterBonusBase",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "CharacterBonusMenuCharacterDim1",
+            "texture": "CharacterBonusMenuCharacterDim1",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
             "name": "HelpButton_HowToPlay2",
             "texture": "HelpButton_HowToPlay2",
             "frame_rate": "FPS0",

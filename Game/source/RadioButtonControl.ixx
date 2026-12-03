@@ -23,8 +23,11 @@ import std.compat;
 export namespace CR::Game {
 	class RadioButtonControl : public IInputObject {
 	  public:
-		RadioButtonControl(uint64_t imgHash);
+		RadioButtonControl(uint64_t selectedImgHash, uint64_t disabledImgHash, uint8_t zPos = 40);
 		virtual ~RadioButtonControl();
+
+		RadioButtonControl(const RadioButtonControl&)            = delete;
+		RadioButtonControl& operator=(const RadioButtonControl&) = delete;
 
 		// Input_Object
 		void Update() override;
@@ -45,10 +48,11 @@ export namespace CR::Game {
 
 	  private:
 		Rect bounds;
-		CR::Engine::Graphics::Handles::Sprite radioSprite;
+		CR::Engine::Graphics::Handles::Sprite selectedSprite;
+		CR::Engine::Graphics::Handles::Sprite disabledSprite;
 		bool m_isSelected;
 		std::vector<RadioButtonControl*> friendRadioButtons;
-		int m_value;
+		int m_value{};
 	};
 }    // namespace CR::Game
 
@@ -59,15 +63,19 @@ namespace ceinput = CR::Engine::Input;
 namespace cegraph = CR::Engine::Graphics;
 namespace cg      = CR::Game;
 
-cg::RadioButtonControl::RadioButtonControl(uint64_t imgHash) {
-	CR::Engine::Graphics::Sprites::Create(imgHash, radioSprite);
-	cegraph::Sprites::SetZOrders(radioSprite, 40);
+cg::RadioButtonControl::RadioButtonControl(uint64_t selectedImgHash, uint64_t disabledImgHash, uint8_t zPos) {
+	cegraph::Sprites::Create(disabledImgHash, disabledSprite);
+	cegraph::Sprites::SetZOrders(disabledSprite, zPos);
+
+	cegraph::Sprites::Create(selectedImgHash, selectedSprite);
+	cegraph::Sprites::SetZOrders(selectedSprite, zPos);
 
 	m_isSelected = false;
 }
 
 cg::RadioButtonControl::~RadioButtonControl() {
-	CR::Engine::Graphics::Sprites::Delete(radioSprite);
+	cegraph::Sprites::Delete(disabledSprite);
+	cegraph::Sprites::Delete(selectedSprite);
 }
 
 void cg::RadioButtonControl::Update() {
@@ -78,16 +86,8 @@ void cg::RadioButtonControl::Update() {
 }
 
 void cg::RadioButtonControl::Render() {
-	if(radioSprite.isValid()) {
-		cegraph::Sprites::SetVisibilities(radioSprite, !m_disabled);
-		CR::Engine::Graphics::Sprites::SetPositions(radioSprite, glm::vec2{bounds.left, bounds.top});
-
-		if(!m_isSelected) {
-			CR::Engine::Graphics::Sprites::SetFrames(radioSprite, 0);
-		} else {
-			CR::Engine::Graphics::Sprites::SetFrames(radioSprite, 1);
-		}
-	}
+	cegraph::Sprites::SetVisibilities(disabledSprite, m_disabled);
+	cegraph::Sprites::SetVisibilities(selectedSprite, !m_disabled && m_isSelected);
 }
 
 void cg::RadioButtonControl::SetPositionAndBounds(int x, int y, int width, int height) {
@@ -95,7 +95,16 @@ void cg::RadioButtonControl::SetPositionAndBounds(int x, int y, int width, int h
 	bounds.top    = y;
 	bounds.right  = width;
 	bounds.bottom = height;
-	CR::Engine::Graphics::Sprites::SetPositions(radioSprite, glm::vec2{bounds.left, bounds.top});
+
+	glm::uvec2 disabledSize;
+	glm::uvec2 selectedSize;
+	cegraph::Sprites::GetSizes(disabledSprite, disabledSize);
+	cegraph::Sprites::GetSizes(selectedSprite, selectedSize);
+
+	// Both sprites share a center, offset from the top left of the bounds by half the disabled sprite's width
+	const glm::vec2 center{x + disabledSize.x / 2.0f, y + disabledSize.x / 2.0f};
+	cegraph::Sprites::SetPositions(disabledSprite, center - glm::vec2{disabledSize} / 2.0f);
+	cegraph::Sprites::SetPositions(selectedSprite, center - glm::vec2{selectedSize} / 2.0f);
 }
 
 void cg::RadioButtonControl::Select() {
