@@ -80,6 +80,7 @@ set(CR_IMPLEMENTATION
     ${root}/source/StarHUD.ixx
     ${root}/source/StoryModeHUD.ixx
     ${root}/source/StoryModeSaveInfo.ixx
+    ${root}/source/StoryModeScoreView.ixx
     ${root}/source/StoryModeStructures.ixx
     ${root}/source/StoryModeView.ixx
     ${root}/source/StoryRecords.ixx

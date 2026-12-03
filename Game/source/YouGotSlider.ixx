@@ -25,7 +25,7 @@ import std.compat;
 export namespace CR::Game {
 	class YouGotSlider {
 	  public:
-		YouGotSlider();
+		explicit YouGotSlider(uint8_t zPos = 40);
 		virtual ~YouGotSlider();
 
 		void Update();
@@ -63,9 +63,9 @@ namespace cg      = CR::Game;
 
 using namespace cecore::Literals;
 
-cg::YouGotSlider::YouGotSlider() {
+cg::YouGotSlider::YouGotSlider(uint8_t zPos) {
 	cegraph::Sprites::Create("ScoreYouGotTags"_hash64, youGotTagsSprite);
-	cegraph::Sprites::SetZOrders(youGotTagsSprite, 40);
+	cegraph::Sprites::SetZOrders(youGotTagsSprite, zPos);
 
 	m_gotTrophy = false;
 	m_gotStar   = false;

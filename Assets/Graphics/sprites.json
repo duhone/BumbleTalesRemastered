@@ -226,6 +226,31 @@
             "frame_rate": "FPS0",
             "looping": true
         },{
+            "name": "ScoreBase1",
+            "texture": "ScoreBase1",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ScoreButton_Ok",
+            "texture": "ScoreButton_Ok",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ScoreFont_Score1",
+            "texture": "ScoreFont_Score1",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ScoreFont_Score2",
+            "texture": "ScoreFont_Score2",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ScoreMedalIcons",
+            "texture": "ScoreMedalIcons",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
             "name": "ScoreYouGotTags",
             "texture": "ScoreYouGotTags",
             "frame_rate": "FPS0",

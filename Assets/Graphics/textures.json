@@ -136,6 +136,21 @@
             "name": "Piecestiles",
             "path": "Graphics/Textures/pieces/tiles.webp"
         },{
+            "name": "ScoreBase1",
+            "path": "Graphics/Textures/Score/ScoreBase1.webp"
+        },{
+            "name": "ScoreButton_Ok",
+            "path": "Graphics/Textures/Score/Button_Ok.webp"
+        },{
+            "name": "ScoreFont_Score1",
+            "path": "Graphics/Textures/Score/Font_Score1.webp"
+        },{
+            "name": "ScoreFont_Score2",
+            "path": "Graphics/Textures/Score/Font_Score2.webp"
+        },{
+            "name": "ScoreMedalIcons",
+            "path": "Graphics/Textures/Score/MedalIcons.webp"
+        },{
             "name": "ScoreYouGotTags",
             "path": "Graphics/Textures/Score/YouGotTags.webp"
         },{

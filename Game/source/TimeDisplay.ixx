@@ -27,7 +27,7 @@ export namespace CR::Game {
 	class TimeDisplay : public IRenderable {
 	  public:
 		// Porting note, before it was defaulting to font score 2. now you have to pass font in
-		TimeDisplay(uint64_t fontHash);
+		TimeDisplay(uint64_t fontHash, int zPos = 40);
 		virtual ~TimeDisplay();
 
 		// IRenderable
@@ -53,10 +53,10 @@ namespace cecore  = CR::Engine::Core;
 namespace cegraph = CR::Engine::Graphics;
 namespace cg      = CR::Game;
 
-cg::TimeDisplay::TimeDisplay(uint64_t fontHash) {
-	numberFont = new NumberFont(fontHash, 40);
+cg::TimeDisplay::TimeDisplay(uint64_t fontHash, int zPos) {
+	numberFont = new NumberFont(fontHash, zPos);
 	numberFont->SetAlignment(AlignFontRight);
-	colonFont = new NumberFont(fontHash, 40);
+	colonFont = new NumberFont(fontHash, zPos);
 	colonFont->SetAlignment(AlignFontRight);
 	m_seconds = 0;
 	SetPosition(0, 0);
