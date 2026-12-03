@@ -12,6 +12,7 @@ set(CR_IMPLEMENTATION
     ${root}/source/AppConfig.ixx
     ${root}/source/ArcadeModeHUD.ixx
     ${root}/source/ArcadeModeSaveInfo.ixx
+    ${root}/source/ArcadeModeScoreView.ixx
     ${root}/source/ArcadeModeStructures.ixx
     ${root}/source/ArcadeModeView.ixx
     ${root}/source/ArcadeRecords.ixx

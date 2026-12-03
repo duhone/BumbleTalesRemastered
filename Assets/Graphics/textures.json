@@ -139,14 +139,32 @@
             "name": "ScoreBase1",
             "path": "Graphics/Textures/Score/ScoreBase1.webp"
         },{
+            "name": "ScoreBase2",
+            "path": "Graphics/Textures/Score/ScoreBase2.webp"
+        },{
+            "name": "ScoreButton_No",
+            "path": "Graphics/Textures/Score/Button_No.webp"
+        },{
             "name": "ScoreButton_Ok",
             "path": "Graphics/Textures/Score/Button_Ok.webp"
+        },{
+            "name": "ScoreButton_Yes",
+            "path": "Graphics/Textures/Score/Button_Yes.webp"
+        },{
+            "name": "ScoreFinalScoreTag",
+            "path": "Graphics/Textures/Score/FinalScoreTag.webp"
         },{
             "name": "ScoreFont_Score1",
             "path": "Graphics/Textures/Score/Font_Score1.webp"
         },{
             "name": "ScoreFont_Score2",
             "path": "Graphics/Textures/Score/Font_Score2.webp"
+        },{
+            "name": "ScoreFont_Score3",
+            "path": "Graphics/Textures/Score/Font_Score3.webp"
+        },{
+            "name": "ScoreHighScoreTag",
+            "path": "Graphics/Textures/Score/HighScoreTag.webp"
         },{
             "name": "ScoreMedalIcons",
             "path": "Graphics/Textures/Score/MedalIcons.webp"

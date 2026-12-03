@@ -231,8 +231,28 @@
             "frame_rate": "FPS0",
             "looping": true
         },{
+            "name": "ScoreBase2",
+            "texture": "ScoreBase2",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ScoreButton_No",
+            "texture": "ScoreButton_No",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
             "name": "ScoreButton_Ok",
             "texture": "ScoreButton_Ok",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ScoreButton_Yes",
+            "texture": "ScoreButton_Yes",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ScoreFinalScoreTag",
+            "texture": "ScoreFinalScoreTag",
             "frame_rate": "FPS0",
             "looping": true
         },{
@@ -243,6 +263,16 @@
         },{
             "name": "ScoreFont_Score2",
             "texture": "ScoreFont_Score2",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ScoreFont_Score3",
+            "texture": "ScoreFont_Score3",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ScoreHighScoreTag",
+            "texture": "ScoreHighScoreTag",
             "frame_rate": "FPS0",
             "looping": true
         },{

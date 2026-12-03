@@ -1,6 +1,12 @@
 {
     "soundfx" : [
             {
+                "name" : "arcadehigh1a",
+                "path" : "Audio/FX/arcadehigh1a.flac"
+            }, {
+                "name" : "arcadeover1a",
+                "path" : "Audio/FX/arcadeover1a.flac"
+            }, {
                 "name" : "ArcadeReady",
                 "path" : "Audio/FX/ArcadeReady.flac"
             }, {
