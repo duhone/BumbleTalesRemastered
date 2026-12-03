@@ -141,6 +141,36 @@
             "frame_rate": "FPS0",
             "looping": true
         },{
+            "name": "PauseOptionsButton_HowToPlay",
+            "texture": "PauseOptionsButton_HowToPlay",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "PauseOptionsButton_MainMenu",
+            "texture": "PauseOptionsButton_MainMenu",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "PauseOptionsButton_OptionsPause",
+            "texture": "PauseOptionsButton_OptionsPause",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "PauseOptionsButton_ResumeGamePause",
+            "texture": "PauseOptionsButton_ResumeGamePause",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "PauseOptionsButton_ScrapbookPause",
+            "texture": "PauseOptionsButton_ScrapbookPause",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "PauseOptionsPauseMenu",
+            "texture": "PauseOptionsPauseMenu",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
             "name": "PiecespieceShatter0",
             "texture": "PiecespieceShatter0",
             "frame_rate": "FPS15",

@@ -85,6 +85,24 @@
             "name": "OptionsHeader",
             "path": "Graphics/Textures/Options/OptionsHeader.webp"
         },{
+            "name": "PauseOptionsButton_HowToPlay",
+            "path": "Graphics/Textures/PauseOptions/Button_HowToPlay.webp"
+        },{
+            "name": "PauseOptionsButton_MainMenu",
+            "path": "Graphics/Textures/PauseOptions/Button_MainMenu.webp"
+        },{
+            "name": "PauseOptionsButton_OptionsPause",
+            "path": "Graphics/Textures/PauseOptions/Button_OptionsPause.webp"
+        },{
+            "name": "PauseOptionsButton_ResumeGamePause",
+            "path": "Graphics/Textures/PauseOptions/Button_ResumeGamePause.webp"
+        },{
+            "name": "PauseOptionsButton_ScrapbookPause",
+            "path": "Graphics/Textures/PauseOptions/Button_ScrapbookPause.webp"
+        },{
+            "name": "PauseOptionsPauseMenu",
+            "path": "Graphics/Textures/PauseOptions/PauseMenu.webp"
+        },{
             "name": "PiecespieceShatter0",
             "path": "Graphics/Textures/pieces/pieceShatter0.webp"
         },{
