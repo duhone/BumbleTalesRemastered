@@ -36,6 +36,7 @@ export namespace CR::Game {
 		void SetVisible(bool visible) { m_visible = visible; }
 
 		bool IsDown() const { return isDown; }
+		const Rect& GetBounds() const { return bounds; }
 		bool WasPressed() {
 			// reset wasPressed whenever it is checked for
 			if(wasPressed) {

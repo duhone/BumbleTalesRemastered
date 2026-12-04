@@ -50,6 +50,9 @@ export namespace CR::Game {
 		void SetStarCount(int _value);
 		void PlusClicked();
 
+		// Limits input to this screen rect, items scrolled outside of it can't be touched.
+		void SetInputClip(const Rect& clip) { m_inputClip = clip; }
+
 		CR::Utility::Event1<ShopItem*> OnClicked;
 		CR::Utility::Event1<ShopItem*> OnPlusClicked;
 
@@ -75,6 +78,7 @@ export namespace CR::Game {
 		bool m_plusLocked{false};
 
 		bool disableInput;
+		std::optional<Rect> m_inputClip;
 	};
 }    // namespace CR::Game
 
@@ -87,20 +91,38 @@ namespace cg      = CR::Game;
 
 using namespace CR::Engine::Core::Literals;
 
+namespace {
+	cg::Rect Intersect(const cg::Rect& a, const cg::Rect& b) {
+		int left   = std::max(a.left, b.left);
+		int top    = std::max(a.top, b.top);
+		int right  = std::min(a.left + a.right, b.left + b.right);
+		int bottom = std::min(a.top + a.bottom, b.top + b.bottom);
+		return cg::Rect{top, std::max(0, bottom - top), left, std::max(0, right - left)};
+	}
+
+	bool Contains(const cg::Rect& outer, const cg::Rect& inner) {
+		return inner.left >= outer.left && inner.top >= outer.top &&
+			   inner.left + inner.right <= outer.left + outer.right &&
+			   inner.top + inner.bottom <= outer.top + outer.bottom;
+	}
+}    // namespace
+
 cg::ShopItem::ShopItem() {
 	disableInput = false;
 	offset       = {0.0f, 0.0f};
 	bounds       = {};
-	m_region     = ceinput::Regions::create(cecore::Rect2D<int32_t>{{0, 0}, {0, 0}});
+
+	// Regions created first get the cursor first, the plus button sits on top of the item region.
+	plusButton = new InputButton();
+	plusButton->SetSpriteAndBounds(0, 0, "ShopButton_Plus"_hash64, 60);
+	plusButton->OnClicked += CR::Utility::Delegate(this, &ShopItem::PlusClicked);
+
+	m_region = ceinput::Regions::create(cecore::Rect2D<int32_t>{{0, 0}, {0, 0}});
 
 	m_level     = -1;
 	m_height    = 150;
 	m_infoAsset = 0;
 	starMeter   = new StarMeter();
-
-	plusButton = new InputButton();
-	plusButton->SetSpriteAndBounds(0, 0, "ShopButton_Plus"_hash64, 60);
-	plusButton->OnClicked += CR::Utility::Delegate(this, &ShopItem::PlusClicked);
 
 	cegraph::Sprites::Create("ShopPlusDimmer"_hash64, plusDimmerSprite);
 	cegraph::Sprites::SetZOrders(plusDimmerSprite, 70);
@@ -129,16 +151,18 @@ void cg::ShopItem::Update() {
 
 	m_plusDimmed = m_plusLocked || starMeter->GetStarIndicator() <= 0 || starMeter->GetFilledStars() >= 5;
 	plusButton->SetVisible(m_level >= 0);
-	plusButton->Disabled(disableInput || m_level < 0 || m_plusDimmed);
+	bool plusClipped = m_inputClip.has_value() && !Contains(*m_inputClip, plusButton->GetBounds());
+	plusButton->Disabled(disableInput || m_level < 0 || m_plusDimmed || plusClipped);
 	plusButton->Update();
 
-	if(disableInput) {
+	Rect inputBounds = m_inputClip.has_value() ? Intersect(bounds, *m_inputClip) : bounds;
+	if(disableInput || inputBounds.right <= 0 || inputBounds.bottom <= 0) {
 		ceinput::Regions::update(m_region, cecore::Rect2D<int32_t>{{0, 0}, {0, 0}});
 		m_wasDown = false;
 		return;
 	}
-	ceinput::Regions::update(
-		m_region, cecore::Rect2D<int32_t>{{bounds.left, bounds.top}, {bounds.right, bounds.bottom}});
+	ceinput::Regions::update(m_region, cecore::Rect2D<int32_t>{{inputBounds.left, inputBounds.top},
+															   {inputBounds.right, inputBounds.bottom}});
 
 	uint32_t state{};
 	ceinput::Regions::getStates(m_region, state);
