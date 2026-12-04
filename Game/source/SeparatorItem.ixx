@@ -13,6 +13,7 @@ module;
 export module CR.Game.SeparatorItem;
 
 import CR.Engine;
+import CR.Game.Constants;
 import CR.Game.ShopItem;
 
 import std;
@@ -25,6 +26,8 @@ export namespace CR::Game {
 	  public:
 		 explicit SeparatorItem(HeaderType headerType);
 		 ~SeparatorItem() override = default;
+
+		 Constants::ShopItemType GetItemType() const override { return Constants::ShopItemType::Separator; }
 
 		 HeaderType GetHeaderType() const;
 

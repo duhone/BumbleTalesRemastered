@@ -38,4 +38,6 @@ export namespace CR::Game::Constants {
 	enum AnimationStatus { AnimationOff, AnimationOn };
 	enum AnimationDirection { AnimateUp, AnimateDown, AnimateLeft, AnimateRight };
 
+	enum class ShopItemType : uint8_t { Separator, Building, Character };
+
 }    // namespace CR::Game::Constants

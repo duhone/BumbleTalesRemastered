@@ -38,11 +38,13 @@ export namespace CR::Game {
 		virtual void SetPosition(float xLoc, float yLoc);
 		void PauseAnimation(bool pause);
 
+		virtual Constants::ShopItemType GetItemType() const = 0;
+
 		int GetLevel() const;
 		void CancelLevelUp() { m_level--; }
 		int GetHeight() const;
 
-		int GetInformationAsset();
+		uint64_t GetInformationAsset() const;
 		glm::ivec2 GetInformationDesignSize() const { return m_infoDesignSize; }
 
 		void SetStarCount(int _value);
@@ -58,7 +60,7 @@ export namespace CR::Game {
 		CR::Engine::Graphics::Handles::Sprite itemSprite;
 		int m_level;
 		int m_height;
-		int m_infoAsset;
+		uint64_t m_infoAsset;
 		glm::ivec2 m_infoDesignSize;
 
 		Rect bounds;
@@ -70,6 +72,7 @@ export namespace CR::Game {
 		InputButton* plusButton;
 		CR::Engine::Graphics::Handles::Sprite plusDimmerSprite;
 		bool m_plusDimmed{false};
+		bool m_plusLocked{false};
 
 		bool disableInput;
 	};
@@ -100,7 +103,7 @@ cg::ShopItem::ShopItem() {
 	plusButton->OnClicked += CR::Utility::Delegate(this, &ShopItem::PlusClicked);
 
 	cegraph::Sprites::Create("ShopPlusDimmer"_hash64, plusDimmerSprite);
-	cegraph::Sprites::SetZOrders(plusDimmerSprite, 80);
+	cegraph::Sprites::SetZOrders(plusDimmerSprite, 70);
 	cegraph::Sprites::SetVisibilities(plusDimmerSprite, false);
 }
 
@@ -124,7 +127,7 @@ void cg::ShopItem::Update() {
 	starMeter->SetFilledStars(m_level);
 	starMeter->Update();
 
-	m_plusDimmed = starMeter->GetStarIndicator() <= 0 || starMeter->GetFilledStars() >= 5;
+	m_plusDimmed = m_plusLocked || starMeter->GetStarIndicator() <= 0 || starMeter->GetFilledStars() >= 5;
 	plusButton->SetVisible(m_level >= 0);
 	plusButton->Disabled(disableInput || m_level < 0 || m_plusDimmed);
 	plusButton->Update();
@@ -182,7 +185,7 @@ int cg::ShopItem::GetHeight() const {
 	return m_height;
 }
 
-int cg::ShopItem::GetInformationAsset() {
+uint64_t cg::ShopItem::GetInformationAsset() const {
 	return m_infoAsset;
 }
 

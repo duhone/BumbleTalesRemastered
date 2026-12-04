@@ -58,9 +58,9 @@ namespace cg      = CR::Game;
 
 using namespace cecore::Literals;
 
-cg::StarMeter::StarMeter() : m_spriteHelper("ShopStarMeterIndicator"_hash64, 50) {
+cg::StarMeter::StarMeter() : m_spriteHelper("ShopStarMeterIndicator"_hash64, 71) {
 	cegraph::Sprites::Create("ShopStarMeter"_hash64, meterSprite);
-	cegraph::Sprites::SetZOrders(meterSprite, 50);
+	cegraph::Sprites::SetZOrders(meterSprite, 70);
 
 	m_starCount     = 0;
 	m_starIndicator = 0;

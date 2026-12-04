@@ -18,6 +18,7 @@ set(CR_IMPLEMENTATION
     ${root}/source/ArcadeRecords.ixx
     ${root}/source/BuildingButtonControl.ixx
     ${root}/source/BuildingHUD.ixx
+    ${root}/source/BuildingItem.ixx
     ${root}/source/BuildingLevels.ixx
     ${root}/source/CharacterTale.ixx
     ${root}/source/ChainEffect.ixx
@@ -26,6 +27,7 @@ set(CR_IMPLEMENTATION
     ${root}/source/CharacterBonus.ixx
     ${root}/source/CharacterBonusView.ixx
     ${root}/source/CharacterHUD.ixx
+    ${root}/source/CharacterItem.ixx
     ${root}/source/CharacterLevels.ixx
     ${root}/source/CharacterStats.ixx
     ${root}/source/ConfirmEraseDialog.ixx
@@ -73,6 +75,7 @@ set(CR_IMPLEMENTATION
     ${root}/source/SeparatorItem.ixx
     ${root}/source/ScrapbookMenuScreen.ixx
     ${root}/source/ScrapbookMenuView.ixx
+    ${root}/source/ScrollNub.ixx
     ${root}/source/SettingsSaveInfo.ixx
     ${root}/source/ShopItem.ixx
     ${root}/source/StarMeter.ixx
