@@ -188,6 +188,8 @@ void cg::InputButton::SetPosition(int x, int y) {
 	bounds.left   = x;
 	bounds.top    = y;
 
-	ceinput::Regions::update(
-	    m_region, cecore::Rect2D<int32_t>{{bounds.left, bounds.top}, {bounds.right, bounds.bottom}});
+	if(!m_disabled) {
+		ceinput::Regions::update(
+			m_region, cecore::Rect2D<int32_t>{{bounds.left, bounds.top}, {bounds.right, bounds.bottom}});
+	}
 }

@@ -319,6 +319,9 @@ void cg::StoryModeView::PauseAnimation(bool pause) {
 	storyModeHUD.PauseAnimation(pause);
 	starHUDButton.PauseAnimation(pause);
 	buildingHUD.PauseAnimation(pause);
+	pauseButton.Disabled(pause);
+	starHUDButton.Disabled(pause);
+	characterHUD.Disabled(pause);
 }
 
 void cg::StoryModeView::OnStarHUDButtonPressed() {

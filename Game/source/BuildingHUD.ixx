@@ -121,9 +121,11 @@ void cg::BuildingHUD::SetPosition(float xLoc, float yLoc) {
 }
 
 void cg::BuildingHUD::PauseAnimation(bool pause) {
-	for(BuildingButtonControl& button : m_buildingButtons) {
+	for(int i = 0; i < c_buildingCount; ++i) {
+		BuildingButtonControl& button = m_buildingButtons[i];
 		button.CancelIfDown();
 		button.PauseAnimation(pause);
+		button.Disabled(pause || m_buildingLevels[i] <= 0);
 	}
 
 	m_resourcePuzzle.CancelBuildingSpecial();

@@ -8,11 +8,13 @@
  */
 export module CR.Game;
 
+import CR.Game.ArcadeModeGameState;
 import CR.Game.Constants;
 import CR.Game.FSM;
 import CR.Game.MainMenuGameState;
 import CR.Game.SaveGameManager;
 import CR.Game.SettingsSaveInfo;
+import CR.Game.StoryModeGameState;
 
 import CR.Engine;
 
@@ -50,7 +52,7 @@ void cg::Game::Initialize() {
 	ceaud::setFXVolume(saveInfo->GetOptionsSoundOn() ? 1.0f : 0.0f);
 
 	// set up the game states
-	gameStateMachine << new MainMenuGameState() /*<< new StoryModeGameState() << new ArcadeModeGameState()*/;
+	gameStateMachine << new MainMenuGameState() << new StoryModeGameState() << new ArcadeModeGameState();
 	gameStateMachine.State = Constants::MAIN_MENU_STATE;
 }
 

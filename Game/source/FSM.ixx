@@ -95,7 +95,10 @@ export namespace CR::Utility {
 		void operator--(int) {
 			if(m_state > 0) GoToState(m_state - 1);
 		}
-		void Reset() { m_state = -1; }
+		void Reset() {
+			if(m_state >= 0 && m_states[m_state] != nullptr) m_states[m_state]->End();
+			m_state = -1;
+		}
 		void operator()() {
 			if(m_state == -1) return;
 			int new_state = IState::UNCHANGED;
@@ -112,9 +115,9 @@ export namespace CR::Utility {
 		int GetState() const { return m_state; }
 		void SetState(int _state) { GoToState(_state); }
 		void GoToState(int _state) {
-			if(m_state >= 0) m_states[m_state]->End();
+			if(m_state >= 0 && m_states[m_state] != nullptr) m_states[m_state]->End();
 			m_state      = _state;
-			m_skipUpdate = m_states[m_state]->Begin();
+			m_skipUpdate = m_states[m_state] != nullptr ? m_states[m_state]->Begin() : false;
 		}
 	};
 }    // namespace CR::Utility

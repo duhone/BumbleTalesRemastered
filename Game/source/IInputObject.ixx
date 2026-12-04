@@ -28,10 +28,8 @@ export namespace CR::Game {
 		virtual ~IInputObject();
 
 		bool Disabled() const { return m_disabled; }
-		void Disabled(bool _disabled) {
-			if(!_disabled && m_disabled) Reset();
-			m_disabled = _disabled;
-		}
+		// Disabling clears the input region right away, so an object that stops being updated can't keep taking input.
+		void Disabled(bool _disabled);
 
 		virtual void Reset() = 0;
 
@@ -67,6 +65,12 @@ cg::IInputObject::IInputObject() : m_disabled(false) {
 
 cg::IInputObject::~IInputObject() {
 	CR::Engine::Input::Regions::release(m_region);
+}
+
+void cg::IInputObject::Disabled(bool _disabled) {
+	if(!_disabled && m_disabled) Reset();
+	if(_disabled) { ceinput::Regions::update(m_region, cecore::Rect2D<int32_t>{{0, 0}, {0, 0}}); }
+	m_disabled = _disabled;
 }
 
 cg::ClickEvent cg::IInputObject::PollClick(const Rect& bounds) {

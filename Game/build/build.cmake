@@ -10,6 +10,7 @@ set(CR_INTERFACE_MODULES
 
 set(CR_IMPLEMENTATION
     ${root}/source/AppConfig.ixx
+    ${root}/source/ArcadeModeGameState.ixx
     ${root}/source/ArcadeModeHUD.ixx
     ${root}/source/ArcadeModeSaveInfo.ixx
     ${root}/source/ArcadeModeScoreView.ixx
@@ -86,6 +87,7 @@ set(CR_IMPLEMENTATION
     ${root}/source/SplashScreenMenu.ixx
     ${root}/source/SplashScreenMenuView.ixx
     ${root}/source/StarHUD.ixx
+    ${root}/source/StoryModeGameState.ixx
     ${root}/source/StoryModeHUD.ixx
     ${root}/source/StoryModeSaveInfo.ixx
     ${root}/source/StoryModeScoreView.ixx

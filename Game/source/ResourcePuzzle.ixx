@@ -353,6 +353,15 @@ void cg::ResourcePuzzle::PauseAnimation(bool pause) {
 	m_tileSelector.PauseAnimation(pause);
 	m_particleSystemManager.PauseAnimation(pause);
 	m_specialSelector.PauseAnimation(pause);
+
+	// The board isn't updated while paused, its region must not take input meant for the view on top of it.
+	m_touchActive = false;
+	if(pause) {
+		ceinput::Regions::update(m_boardRegion, cecore::Rect2D<int32_t>{{0, 0}, {0, 0}});
+	} else {
+		glm::ivec2 boardSize = CellSize() * glm::ivec2{Constants::c_puzzleXTiles, Constants::c_puzzleYTiles};
+		ceinput::Regions::update(m_boardRegion, cecore::Rect2D<int32_t>{glm::ivec2{m_offset}, boardSize});
+	}
 }
 
 void cg::ResourcePuzzle::UpdateInput() {

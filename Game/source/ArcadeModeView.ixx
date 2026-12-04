@@ -333,6 +333,8 @@ void cg::ArcadeModeView::PauseAnimation(bool pause) {
 	resourcePuzzle.PauseAnimation(pause);
 	arcadeModeHUD.PauseAnimation(pause);
 	buildingHUD.PauseAnimation(pause);
+	pauseButton.Disabled(pause);
+	characterHUD.Disabled(pause);
 }
 
 void cg::ArcadeModeView::OnCharacterHUDButtonPressed() {

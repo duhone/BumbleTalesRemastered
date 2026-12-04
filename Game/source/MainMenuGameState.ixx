@@ -79,14 +79,13 @@ void cg::MainMenuGameState::End() {
 int cg::MainMenuGameState::Process() {
 	stateMachine();
 
-	/* states dont exist yet, pending port
 	if(m_requestStartStoryMode) {
-	    m_requestStartStoryMode = false;
-	    return cg::Constants::STORY_MODE_STATE;
+		m_requestStartStoryMode = false;
+		return cg::Constants::STORY_MODE_STATE;
 	} else if(m_requestStartArcadeMode) {
-	    m_requestStartArcadeMode = false;
-	    return cg::Constants::ARCADE_MODE_STATE;
-	}*/
+		m_requestStartArcadeMode = false;
+		return cg::Constants::ARCADE_MODE_STATE;
+	}
 
 	return CR::Utility::IState::UNCHANGED;
 }
