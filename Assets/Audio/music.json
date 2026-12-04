@@ -1,6 +1,9 @@
 {
     "music" : [
             {
+                "name" : "bgmArcade",
+                "path" : "Audio/Music/BGM_Arcade.flac"
+            }, {
                 "name" : "bgmMenu",
                 "path" : "Audio/Music/BGM_Menu.flac"
             }, {

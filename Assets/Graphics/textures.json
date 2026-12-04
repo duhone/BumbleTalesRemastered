@@ -283,14 +283,107 @@
             "name": "ShopButton_Plus",
             "path": "Graphics/Textures/Shop/Button_Plus.webp"
         },{
+            "name": "ShopEpiloguePopup",
+            "path": "Graphics/Textures/Shop/EpiloguePopup.webp"
+        },{
+            "name": "ShopFont_ShopStar",
+            "path": "Graphics/Textures/Shop/Font_ShopStar.webp"
+        },{
             "name": "ShopHeader_Buildings",
             "path": "Graphics/Textures/Shop/Header_Buildings.webp"
         },{
             "name": "ShopHeader_Characters",
             "path": "Graphics/Textures/Shop/Header_Characters.webp"
         },{
+            "name": "ShopInfo_Characters",
+            "path": "Graphics/Textures/Shop/ShopInfo_Characters.webp"
+        },{
+            "name": "ShopInfo_Fire",
+            "path": "Graphics/Textures/Shop/ShopInfo_Fire.webp"
+        },{
+            "name": "ShopInfo_Green",
+            "path": "Graphics/Textures/Shop/ShopInfo_Green.webp"
+        },{
+            "name": "ShopInfo_Hall",
+            "path": "Graphics/Textures/Shop/ShopInfo_Hall.webp"
+        },{
+            "name": "ShopInfo_Lodge",
+            "path": "Graphics/Textures/Shop/ShopInfo_Lodge.webp"
+        },{
+            "name": "ShopInfo_Police",
+            "path": "Graphics/Textures/Shop/ShopInfo_Police.webp"
+        },{
+            "name": "ShopInfo_Theatre",
+            "path": "Graphics/Textures/Shop/ShopInfo_Theatre.webp"
+        },{
+            "name": "ShopItem01",
+            "path": "Graphics/Textures/Shop/ShopItem01.webp"
+        },{
+            "name": "ShopItem02",
+            "path": "Graphics/Textures/Shop/ShopItem02.webp"
+        },{
+            "name": "ShopItem03",
+            "path": "Graphics/Textures/Shop/ShopItem03.webp"
+        },{
+            "name": "ShopItem04",
+            "path": "Graphics/Textures/Shop/ShopItem04.webp"
+        },{
+            "name": "ShopItem05",
+            "path": "Graphics/Textures/Shop/ShopItem05.webp"
+        },{
+            "name": "ShopItem06",
+            "path": "Graphics/Textures/Shop/ShopItem06.webp"
+        },{
+            "name": "ShopItem07",
+            "path": "Graphics/Textures/Shop/ShopItem07.webp"
+        },{
+            "name": "ShopItem08",
+            "path": "Graphics/Textures/Shop/ShopItem08.webp"
+        },{
+            "name": "ShopItem09",
+            "path": "Graphics/Textures/Shop/ShopItem09.webp"
+        },{
+            "name": "ShopItem10",
+            "path": "Graphics/Textures/Shop/ShopItem10.webp"
+        },{
+            "name": "ShopItem11",
+            "path": "Graphics/Textures/Shop/ShopItem11.webp"
+        },{
+            "name": "ShopItem12",
+            "path": "Graphics/Textures/Shop/ShopItem12.webp"
+        },{
+            "name": "ShopItem13",
+            "path": "Graphics/Textures/Shop/ShopItem13.webp"
+        },{
+            "name": "ShopItem14",
+            "path": "Graphics/Textures/Shop/ShopItem14.webp"
+        },{
+            "name": "ShopItem15",
+            "path": "Graphics/Textures/Shop/ShopItem15.webp"
+        },{
+            "name": "ShopItem16",
+            "path": "Graphics/Textures/Shop/ShopItem16.webp"
+        },{
+            "name": "ShopItem17",
+            "path": "Graphics/Textures/Shop/ShopItem17.webp"
+        },{
+            "name": "ShopItem18",
+            "path": "Graphics/Textures/Shop/ShopItem18.webp"
+        },{
+            "name": "ShopLocks",
+            "path": "Graphics/Textures/Shop/ShopLocks.webp"
+        },{
+            "name": "ShopMenuBase",
+            "path": "Graphics/Textures/Shop/ShopMenuBase.webp"
+        },{
+            "name": "ShopNewEntryMessage",
+            "path": "Graphics/Textures/Shop/NewEntryMessage.webp"
+        },{
             "name": "ShopPlusDimmer",
             "path": "Graphics/Textures/Shop/PlusDimmer.webp"
+        },{
+            "name": "ShopScrollCursor",
+            "path": "Graphics/Textures/Shop/ScrollCursor.webp"
         },{
             "name": "ShopStarMeter",
             "path": "Graphics/Textures/Shop/ShopStarMeter.webp"

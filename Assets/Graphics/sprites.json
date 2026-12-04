@@ -471,6 +471,16 @@
             "frame_rate": "FPS0",
             "looping": true
         },{
+            "name": "ShopEpiloguePopup",
+            "texture": "ShopEpiloguePopup",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopFont_ShopStar",
+            "texture": "ShopFont_ShopStar",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
             "name": "ShopHeader_Buildings",
             "texture": "ShopHeader_Buildings",
             "frame_rate": "FPS0",
@@ -481,8 +491,153 @@
             "frame_rate": "FPS0",
             "looping": true
         },{
+            "name": "ShopInfo_Characters",
+            "texture": "ShopInfo_Characters",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopInfo_Fire",
+            "texture": "ShopInfo_Fire",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopInfo_Green",
+            "texture": "ShopInfo_Green",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopInfo_Hall",
+            "texture": "ShopInfo_Hall",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopInfo_Lodge",
+            "texture": "ShopInfo_Lodge",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopInfo_Police",
+            "texture": "ShopInfo_Police",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopInfo_Theatre",
+            "texture": "ShopInfo_Theatre",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem01",
+            "texture": "ShopItem01",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem02",
+            "texture": "ShopItem02",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem03",
+            "texture": "ShopItem03",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem04",
+            "texture": "ShopItem04",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem05",
+            "texture": "ShopItem05",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem06",
+            "texture": "ShopItem06",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem07",
+            "texture": "ShopItem07",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem08",
+            "texture": "ShopItem08",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem09",
+            "texture": "ShopItem09",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem10",
+            "texture": "ShopItem10",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem11",
+            "texture": "ShopItem11",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem12",
+            "texture": "ShopItem12",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem13",
+            "texture": "ShopItem13",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem14",
+            "texture": "ShopItem14",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem15",
+            "texture": "ShopItem15",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem16",
+            "texture": "ShopItem16",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem17",
+            "texture": "ShopItem17",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopItem18",
+            "texture": "ShopItem18",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopLocks",
+            "texture": "ShopLocks",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopMenuBase",
+            "texture": "ShopMenuBase",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopNewEntryMessage",
+            "texture": "ShopNewEntryMessage",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
             "name": "ShopPlusDimmer",
             "texture": "ShopPlusDimmer",
+            "frame_rate": "FPS0",
+            "looping": true
+        },{
+            "name": "ShopScrollCursor",
+            "texture": "ShopScrollCursor",
             "frame_rate": "FPS0",
             "looping": true
         },{

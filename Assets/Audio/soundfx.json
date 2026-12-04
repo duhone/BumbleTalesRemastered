@@ -58,6 +58,12 @@
                 "name" : "powerused1c",
                 "path" : "Audio/FX/powerused1c.flac"
             }, {
+                "name" : "purchase1",
+                "path" : "Audio/FX/purchase1.flac"
+            }, {
+                "name" : "purchase2",
+                "path" : "Audio/FX/purchase2.flac"
+            }, {
                 "name" : "scrapbookpageturn1",
                 "path" : "Audio/FX/scrapbookpageturn1.flac"
             }, {

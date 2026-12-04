@@ -30,6 +30,7 @@ set(CR_IMPLEMENTATION
     ${root}/source/CharacterStats.ixx
     ${root}/source/ConfirmEraseDialog.ixx
     ${root}/source/Constants.ixx
+    ${root}/source/CounterFont.ixx
     ${root}/source/CrystalParticle.ixx
     ${root}/source/CrystalParticleSystem.ixx
     ${root}/source/Event.ixx
