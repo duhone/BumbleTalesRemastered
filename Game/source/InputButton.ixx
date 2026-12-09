@@ -34,6 +34,7 @@ export namespace CR::Game {
 		void SetSpriteAndBounds(float left, float top, uint64_t spriteHash, uint8_t zPos = 50);
 		void SetSound(uint64_t hash);
 		void SetVisible(bool visible) { m_visible = visible; }
+		void SetScissor(CR::Engine::Graphics::Handles::Scissor a_scissor);
 
 		bool IsDown() const { return isDown; }
 		const Rect& GetBounds() const { return bounds; }
@@ -74,6 +75,7 @@ export namespace CR::Game {
 		bool wasPressed;
 		bool m_visible;
 		CR::Engine::Graphics::Handles::Sprite objectSprite;
+		CR::Engine::Graphics::Handles::Scissor m_scissor;
 
 		bool soundOn;
 
@@ -147,6 +149,12 @@ void cg::InputButton::SetSprite(uint64_t spriteHash, uint8_t zPos) {
 	if(objectSprite.isValid()) { CR::Engine::Graphics::Sprites::Delete(objectSprite); }
 	CR::Engine::Graphics::Sprites::Create(spriteHash, objectSprite);
 	cegraph::Sprites::SetZOrders(objectSprite, zPos);
+	cegraph::Sprites::SetScissors(objectSprite, m_scissor);
+}
+
+void cg::InputButton::SetScissor(cegraph::Handles::Scissor a_scissor) {
+	m_scissor = a_scissor;
+	if(objectSprite.isValid()) { cegraph::Sprites::SetScissors(objectSprite, m_scissor); }
 }
 
 void cg::InputButton::Update() {

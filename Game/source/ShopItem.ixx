@@ -53,6 +53,8 @@ export namespace CR::Game {
 		// Limits input to this screen rect, items scrolled outside of it can't be touched.
 		void SetInputClip(const Rect& clip) { m_inputClip = clip; }
 
+		virtual void SetScissor(CR::Engine::Graphics::Handles::Scissor a_scissor);
+
 		CR::Utility::Event1<ShopItem*> OnClicked;
 		CR::Utility::Event1<ShopItem*> OnPlusClicked;
 
@@ -79,6 +81,7 @@ export namespace CR::Game {
 
 		bool disableInput;
 		std::optional<Rect> m_inputClip;
+		CR::Engine::Graphics::Handles::Scissor m_scissor;
 	};
 }    // namespace CR::Game
 
@@ -102,8 +105,8 @@ namespace {
 
 	bool Contains(const cg::Rect& outer, const cg::Rect& inner) {
 		return inner.left >= outer.left && inner.top >= outer.top &&
-			   inner.left + inner.right <= outer.left + outer.right &&
-			   inner.top + inner.bottom <= outer.top + outer.bottom;
+		       inner.left + inner.right <= outer.left + outer.right &&
+		       inner.top + inner.bottom <= outer.top + outer.bottom;
 	}
 }    // namespace
 
@@ -142,6 +145,7 @@ void cg::ShopItem::SetItemSprite(uint64_t a_spriteHash) {
 	cegraph::Sprites::Create(a_spriteHash, itemSprite);
 	cegraph::Sprites::SetZOrders(itemSprite, 60);
 	cegraph::Sprites::SetVisibilities(itemSprite, true);
+	cegraph::Sprites::SetScissors(itemSprite, m_scissor);
 	ShopItem::SetPosition(offset.x, offset.y);
 }
 
@@ -162,7 +166,7 @@ void cg::ShopItem::Update() {
 		return;
 	}
 	ceinput::Regions::update(m_region, cecore::Rect2D<int32_t>{{inputBounds.left, inputBounds.top},
-															   {inputBounds.right, inputBounds.bottom}});
+	                                                           {inputBounds.right, inputBounds.bottom}});
 
 	uint32_t state{};
 	ceinput::Regions::getStates(m_region, state);
@@ -222,4 +226,12 @@ void cg::ShopItem::PlusClicked() {
 		m_level++;
 		OnPlusClicked(this);
 	}
+}
+
+void cg::ShopItem::SetScissor(CR::Engine::Graphics::Handles::Scissor a_scissor) {
+	m_scissor = a_scissor;
+	if(itemSprite.isValid()) { cegraph::Sprites::SetScissors(itemSprite, m_scissor); }
+	cegraph::Sprites::SetScissors(plusDimmerSprite, m_scissor);
+	plusButton->SetScissor(m_scissor);
+	starMeter->SetScissor(m_scissor);
 }

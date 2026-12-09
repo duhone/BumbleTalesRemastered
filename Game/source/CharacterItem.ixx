@@ -46,9 +46,9 @@ using namespace cecore::Literals;
 
 namespace {
 	constexpr std::array<uint64_t, cg::NoCharacter> c_itemSprites{
-		"ShopItem07"_hash64, "ShopItem08"_hash64, "ShopItem09"_hash64, "ShopItem10"_hash64,
-		"ShopItem11"_hash64, "ShopItem12"_hash64, "ShopItem13"_hash64, "ShopItem14"_hash64,
-		"ShopItem15"_hash64, "ShopItem16"_hash64, "ShopItem17"_hash64, "ShopItem18"_hash64,
+	    "ShopItem07"_hash64, "ShopItem08"_hash64, "ShopItem09"_hash64, "ShopItem10"_hash64,
+	    "ShopItem11"_hash64, "ShopItem12"_hash64, "ShopItem13"_hash64, "ShopItem14"_hash64,
+	    "ShopItem15"_hash64, "ShopItem16"_hash64, "ShopItem17"_hash64, "ShopItem18"_hash64,
 	};
 }    // namespace
 

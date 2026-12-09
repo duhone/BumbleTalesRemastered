@@ -26,7 +26,7 @@ export namespace CR::Game {
 	class BuildingItem : public ShopItem {
 	  public:
 		BuildingItem(BuildingName buildingName, int level,
-					 std::move_only_function<bool(BuildingName)> isBuildingLocked);
+		             std::move_only_function<bool(BuildingName)> isBuildingLocked);
 		~BuildingItem() override;
 		BuildingItem(const BuildingItem&)            = delete;
 		BuildingItem& operator=(const BuildingItem&) = delete;
@@ -38,6 +38,8 @@ export namespace CR::Game {
 		void SetPosition(float xLoc, float yLoc) override;
 		void Render() override;
 		void Update() override;
+
+		void SetScissor(CR::Engine::Graphics::Handles::Scissor a_scissor) override;
 
 	  private:
 		BuildingName m_buildingName;
@@ -63,20 +65,20 @@ namespace {
 	};
 
 	constexpr std::array<BuildingAssets, cg::NoBuilding> c_buildingAssets{{
-		{"ShopItem01"_hash64, "ShopInfo_Hall"_hash64, {478, 80}},
-		{"ShopItem02"_hash64, "ShopInfo_Police"_hash64, {482, 80}},
-		{"ShopItem03"_hash64, "ShopInfo_Fire"_hash64, {502, 78}},
-		{"ShopItem04"_hash64, "ShopInfo_Lodge"_hash64, {522, 78}},
-		{"ShopItem05"_hash64, "ShopInfo_Theatre"_hash64, {442, 80}},
-		{"ShopItem06"_hash64, "ShopInfo_Green"_hash64, {494, 80}},
+	    {"ShopItem01"_hash64, "ShopInfo_Hall"_hash64, {478, 80}},
+	    {"ShopItem02"_hash64, "ShopInfo_Police"_hash64, {482, 80}},
+	    {"ShopItem03"_hash64, "ShopInfo_Fire"_hash64, {502, 78}},
+	    {"ShopItem04"_hash64, "ShopInfo_Lodge"_hash64, {522, 78}},
+	    {"ShopItem05"_hash64, "ShopInfo_Theatre"_hash64, {442, 80}},
+	    {"ShopItem06"_hash64, "ShopInfo_Green"_hash64, {494, 80}},
 	}};
 
 	constexpr uint8_t c_lockZ = 74;
 }    // namespace
 
 cg::BuildingItem::BuildingItem(BuildingName buildingName, int level,
-							   std::move_only_function<bool(BuildingName)> isBuildingLocked) :
-	m_buildingName(buildingName), m_isBuildingLocked(std::move(isBuildingLocked)) {
+                               std::move_only_function<bool(BuildingName)> isBuildingLocked) :
+    m_buildingName(buildingName), m_isBuildingLocked(std::move(isBuildingLocked)) {
 	cegraph::Sprites::Create("ShopLocks"_hash64, lockedItemsSprite);
 	cegraph::Sprites::SetZOrders(lockedItemsSprite, c_lockZ);
 	cegraph::Sprites::SetFrames(lockedItemsSprite, (uint16_t)buildingName);
@@ -120,4 +122,9 @@ void cg::BuildingItem::Render() {
 	ShopItem::Render();
 
 	cegraph::Sprites::SetVisibilities(lockedItemsSprite, isLocked);
+}
+
+void cg::BuildingItem::SetScissor(CR::Engine::Graphics::Handles::Scissor a_scissor) {
+	ShopItem::SetScissor(a_scissor);
+	cegraph::Sprites::SetScissors(lockedItemsSprite, a_scissor);
 }

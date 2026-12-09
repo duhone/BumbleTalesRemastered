@@ -40,6 +40,7 @@ export namespace CR::Game {
 		int GetStarIndicator() const { return m_starIndicator; }
 
 		void SetVisible(bool visible);
+		void SetScissor(CR::Engine::Graphics::Handles::Scissor a_scissor);
 
 	  private:
 		glm::vec2 offset;
@@ -110,4 +111,9 @@ void cg::StarMeter::SetStarIndicator(int _value) {
 void cg::StarMeter::SetVisible(bool visible) {
 	cegraph::Sprites::SetVisibilities(meterSprite, visible);
 	m_spriteHelper.SetVisible(visible);
+}
+
+void cg::StarMeter::SetScissor(cegraph::Handles::Scissor a_scissor) {
+	cegraph::Sprites::SetScissors(meterSprite, a_scissor);
+	m_spriteHelper.SetScissor(a_scissor);
 }

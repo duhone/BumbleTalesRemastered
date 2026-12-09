@@ -96,6 +96,8 @@ export namespace CR::Game {
 
 		bool autoScroll{false};
 		int autoScrollStep{0};
+
+		CR::Engine::Graphics::Handles::Scissor m_scissor;
 	};
 }    // namespace CR::Game
 
@@ -112,7 +114,7 @@ using namespace cecore::Literals;
 namespace {
 	constexpr glm::ivec2 c_screenSize{640, 960};
 	constexpr cg::Rect c_listBounds{120, 612, 40, 520};
-	constexpr float c_listHeight     = 2092.0f;
+	constexpr float c_listHeight      = 2092.0f;
 	constexpr int c_autoScrollMinimum = 6;
 	constexpr size_t c_itemCount      = 20;
 
@@ -122,13 +124,13 @@ namespace {
 
 	bool ListBoundsContains(const glm::ivec2& point) {
 		return point.x > c_listBounds.left && point.x < c_listBounds.left + c_listBounds.right &&
-			   point.y > c_listBounds.top && point.y < c_listBounds.top + c_listBounds.bottom;
+		       point.y > c_listBounds.top && point.y < c_listBounds.top + c_listBounds.bottom;
 	}
 }    // namespace
 
 cg::ShopListing::ShopListing(int xLoc, int yLoc) :
-	m_scrollNub(574, 144, 552), newEntrySplash("ShopNewEntryMessage"_hash64, 1.5f, c_splashZ),
-	winGameSplash("ShopEpiloguePopup"_hash64, 2.0f, c_splashZ) {
+    m_scrollNub(574, 144, 552), newEntrySplash("ShopNewEntryMessage"_hash64, 1.5f, c_splashZ),
+    winGameSplash("ShopEpiloguePopup"_hash64, 2.0f, c_splashZ) {
 	minPos = glm::vec2((float)xLoc, -c_listHeight);
 	maxPos = glm::vec2((float)xLoc, (float)yLoc);
 	bounds = c_listBounds;
@@ -141,12 +143,17 @@ cg::ShopListing::ShopListing(int xLoc, int yLoc) :
 	winGameSplash.SplashFinished += CR::Utility::Delegate(this, &ShopListing::OnNewEntrySplashFinished);
 
 	m_purchaseSounds = {ceaudio::SoundFX::GetHandle("purchase1"_hash64),
-						ceaudio::SoundFX::GetHandle("purchase2"_hash64)};
+	                    ceaudio::SoundFX::GetHandle("purchase2"_hash64)};
 
 	SetPosition(minPos.x, maxPos.y);
+
+	cegraph::Scissors::Create(glm::ivec4{0, 120, 640, 608}, m_scissor);
 }
 
 cg::ShopListing::~ShopListing() {
+	m_storeItems.clear();
+	cegraph::Scissors::Delete(m_scissor);
+
 	if(infoSprite.isValid()) { cegraph::Sprites::Delete(infoSprite); }
 	if(m_gapRegion.isValid()) { ceinput::Regions::release(m_gapRegion); }
 }
@@ -174,8 +181,8 @@ void cg::ShopListing::Update() {
 		if((state & ceinput::Regions::RegionStates::Pressed) != 0) { BeginListDrag(); }
 	}
 
-	// While the list is dragged, the capture region covers the whole screen so the items and nub can't take the
-	// touch. Its origin is (0, 0) in both cases, which makes its cursor offset the screen position.
+	// While the list is dragged, the capture region covers the whole screen so the items and nub can't take
+	// the touch. Its origin is (0, 0) in both cases, which makes its cursor offset the screen position.
 	if(m_listDragging) {
 		ceinput::Regions::update(m_region, cecore::Rect2D<int32_t>{{0, 0}, c_screenSize});
 	} else {
@@ -200,13 +207,7 @@ void cg::ShopListing::Update() {
 }
 
 void cg::ShopListing::Render() {
-	// TODO: The engine has no clipper yet. The legacy clipper is in GL bottom-up coordinates, it limited the items
-	// to the list window, screen y 120 - 728.
-	// graphics_engine->SetClipper(0, 116, 340, 304);
-
 	for(auto& item : m_storeItems) { item->Render(); }
-
-	// graphics_engine->ClearClipper();
 
 	m_scrollNub.Render();
 
@@ -312,7 +313,8 @@ void cg::ShopListing::OnShopItemClicked(ShopItem* item) {
 			break;
 		case Constants::ShopItemType::Character: {
 			CharacterName cName = static_cast<CharacterItem*>(item)->GetCharacterName();
-			ShowInfoSprite(item->GetInformationAsset(), characterBonus.GetBonusAsset(cName, item->GetLevel()));
+			ShowInfoSprite(item->GetInformationAsset(),
+			               characterBonus.GetBonusAsset(cName, item->GetLevel()));
 			break;
 		}
 		case Constants::ShopItemType::Separator:
@@ -355,22 +357,24 @@ void cg::ShopListing::LoadFromLevelInfo(const CharacterLevels& cLevels, const Bu
 	m_storeItems.push_back(std::make_unique<SeparatorItem>(HeaderType::BuildingHeader));
 	for(BuildingName bName : {TownHall, PoliceStation, Firehouse, Lodge, Theatre, Greenhouse}) {
 		m_storeItems.push_back(
-			std::make_unique<BuildingItem>(bName, bLevels.GetBuildingLevel(bName), isBuildingLocked));
+		    std::make_unique<BuildingItem>(bName, bLevels.GetBuildingLevel(bName), isBuildingLocked));
 	}
 	m_storeItems.push_back(std::make_unique<SeparatorItem>(HeaderType::CharacterHeader));
 	for(CharacterName cName :
-		{Mayor, Elder, Fireman, Dog, Baker, Teacher, Librarian, Romeo, Felicia, Bruiser, Marla, ChopChop}) {
+	    {Mayor, Elder, Fireman, Dog, Baker, Teacher, Librarian, Romeo, Felicia, Bruiser, Marla, ChopChop}) {
 		m_storeItems.push_back(std::make_unique<CharacterItem>(cName, cLevels.GetCharacterLevel(cName)));
 	}
 
 	for(auto& item : m_storeItems) {
-		item->OnClicked += CR::Utility::Delegate1<ShopListing, ShopItem*>(this, &ShopListing::OnShopItemClicked);
+		item->OnClicked +=
+		    CR::Utility::Delegate1<ShopListing, ShopItem*>(this, &ShopListing::OnShopItemClicked);
 		item->OnPlusClicked +=
-			CR::Utility::Delegate1<ShopListing, ShopItem*>(this, &ShopListing::OnShopItemPlusClicked);
+		    CR::Utility::Delegate1<ShopListing, ShopItem*>(this, &ShopListing::OnShopItemPlusClicked);
+		item->SetScissor(m_scissor);
 	}
 
 	m_gapRegion = ceinput::Regions::create(
-		cecore::Rect2D<int32_t>{{bounds.left, bounds.top}, {bounds.right, bounds.bottom}});
+	    cecore::Rect2D<int32_t>{{bounds.left, bounds.top}, {bounds.right, bounds.bottom}});
 
 	SetPosition(offset.x, offset.y);
 }
@@ -426,5 +430,5 @@ bool cg::ShopListing::IsBuildingLocked(BuildingName bName) const {
 	if(m_storeItems.size() < c_itemCount) { return true; }
 
 	return m_storeItems[characterItems.first]->GetLevel() <= 0 ||
-		   m_storeItems[characterItems.second]->GetLevel() <= 0;
+	       m_storeItems[characterItems.second]->GetLevel() <= 0;
 }
