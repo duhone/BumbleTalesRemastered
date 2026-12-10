@@ -65,6 +65,7 @@ cg::TrophyButton::TrophyButton(TrophyName trophyName, int zPos) {
 	cegraph::Sprites::SetZOrders(trophySprite, (uint8_t)zPos);
 	cegraph::Sprites::SetPositions(trophySprite, glm::vec2(0, 144));
 	cegraph::Sprites::SetFrames(trophySprite, (uint16_t)trophyName);
+	cegraph::Sprites::SetVisibilities(trophySprite, false);
 
 	SetPosition(0, 0);
 	hasTrophy        = false;
@@ -83,7 +84,7 @@ void cg::TrophyButton::Render() {
 	} else {
 		ceinput::Regions::update(m_region, cecore::Rect2D<int32_t>{{0, 0}, {0, 0}});
 	}
-	cegraph::Sprites::SetVisibilities(trophySprite, hasTrophy);
+	cegraph::Sprites::SetVisibilities(trophySprite, hasTrophy && !m_disabled);
 
 	uint32_t state{};
 	ceinput::Regions::getStates(m_region, state);
