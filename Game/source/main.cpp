@@ -199,7 +199,11 @@ int main(int, char*) {
 
 	cecore::LogSystem logSystem;
 
-	fs::path assetsPath = fs::canonical(ASSETS_FOLDER);
+	// A deployed build has all assets (engine + game, merged) in an Assets folder next to the exe.
+	// Otherwise fall back to the source tree location from cmake.
+	fs::path deployedAssetsPath = ceplat::GetCurrentProcessPath() / "Assets";
+	fs::path assetsPath = fs::is_directory(deployedAssetsPath) ? fs::canonical(deployedAssetsPath)
+															   : fs::canonical(ASSETS_FOLDER);
 
 	glfwSetErrorCallback(glfwErrorCallback);
 
