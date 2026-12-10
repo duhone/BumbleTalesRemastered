@@ -143,7 +143,8 @@ void cg::CrystalParticle::Update() {
 	}
 
 	if(timeLeft <= c_fadeTime) {
-		cegraph::Sprites::SetColors(m_sprite, glm::u8vec4{255, 255, 255, (uint8_t)(255 * (timeLeft / c_fadeTime))});
+		auto a = (uint8_t)(255 * (timeLeft / c_fadeTime));
+		cegraph::Sprites::SetColors(m_sprite, glm::u8vec4{a, a, a, a});
 	}
 
 	glm::uvec2 size;

@@ -158,6 +158,7 @@ void cg::SpecialSelector::SetupSprite(Type a_type) {
 			m_isSelector3 = true;
 			break;
 	}
-	// Hidden sprites don't animate, so keep it visible but fully transparent.
-	cegraph::Sprites::SetColors(selectorSprite, glm::u8vec4{255, 255, 255, 0});
+	// Hidden sprites don't animate, so keep it visible but fully transparent. Blending is premultiplied, so rgb
+	// must be zeroed too or the sprite is drawn additively.
+	cegraph::Sprites::SetColors(selectorSprite, glm::u8vec4{0, 0, 0, 0});
 }

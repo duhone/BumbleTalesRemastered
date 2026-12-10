@@ -117,7 +117,8 @@ cg::ShopItem::ShopItem() {
 
 	// Regions created first get the cursor first, the plus button sits on top of the item region.
 	plusButton = new InputButton();
-	plusButton->SetSpriteAndBounds(0, 0, "ShopButton_Plus"_hash64, 60);
+	// Legacy had the item and plus button tied at z 400, keep the plus button above the item art.
+	plusButton->SetSpriteAndBounds(0, 0, "ShopButton_Plus"_hash64, 62);
 	plusButton->OnClicked += CR::Utility::Delegate(this, &ShopItem::PlusClicked);
 
 	m_region = ceinput::Regions::create(cecore::Rect2D<int32_t>{{0, 0}, {0, 0}});

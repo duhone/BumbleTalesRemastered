@@ -62,11 +62,11 @@ cg::SBCharacterChapter::SBCharacterChapter(bool wonGame) {
 	m_currPage = 0;
 
 	cegraph::Sprites::Create("ScrapbookTags1"_hash64, scrapbookTags);
-	cegraph::Sprites::SetZOrders(scrapbookTags, 40);
+	cegraph::Sprites::SetZOrders(scrapbookTags, 90);
 	cegraph::Sprites::SetPositions(scrapbookTags, glm::vec2(16, 98));
 
 	cegraph::Sprites::Create("ScrapbookTags2"_hash64, scrapbookTags2);
-	cegraph::Sprites::SetZOrders(scrapbookTags2, 40);
+	cegraph::Sprites::SetZOrders(scrapbookTags2, 90);
 	cegraph::Sprites::SetPositions(scrapbookTags2, glm::vec2(482, 104));
 
 	hasWonGame  = false;

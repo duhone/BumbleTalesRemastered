@@ -75,7 +75,7 @@ cg::ResourceBar::ResourceBar(int xLoc, int yLoc, ResourceBarSize rSize) {
 
 	if(rSize == NormalResourceBar) {
 		assetResourceBarHash     = "StoryModeResourceBar1"_hash64;
-		assetResourceBarFullHash = "StoryModeResourceBar1"_hash64;
+		assetResourceBarFullHash = "StoryModeResourceBar2"_hash64;
 		barFrames                = 51;
 	} else if(rSize == TinyResourceBar) {
 		assetResourceBarHash     = "ArcadeModeResourceBar3"_hash64;
@@ -84,7 +84,7 @@ cg::ResourceBar::ResourceBar(int xLoc, int yLoc, ResourceBarSize rSize) {
 	}
 
 	cegraph::Sprites::Create(assetResourceBarHash, resourceBarSprite);
-	cegraph::Sprites::SetZOrders(resourceBarSprite, 80);
+	cegraph::Sprites::SetZOrders(resourceBarSprite, 20);
 	cegraph::Sprites::SetPositions(resourceBarSprite, offset);
 }
 
@@ -132,7 +132,7 @@ void cg::ResourceBar::ResetValue() {
 	if(resourceBarSprite.isValid()) { cegraph::Sprites::Delete(resourceBarSprite); }
 
 	cegraph::Sprites::Create(assetResourceBarHash, resourceBarSprite);
-	cegraph::Sprites::SetZOrders(resourceBarSprite, 80);
+	cegraph::Sprites::SetZOrders(resourceBarSprite, 20);
 	cegraph::Sprites::SetPositions(resourceBarSprite, offset);
 }
 
@@ -142,7 +142,7 @@ void cg::ResourceBar::SetResourceBarSprite() {
 			if(resourceBarSprite.isValid()) { cegraph::Sprites::Delete(resourceBarSprite); }
 
 			cegraph::Sprites::Create(assetResourceBarFullHash, resourceBarSprite);
-			cegraph::Sprites::SetZOrders(resourceBarSprite, 80);
+			cegraph::Sprites::SetZOrders(resourceBarSprite, 20);
 			cegraph::Sprites::SetPositions(resourceBarSprite, offset);
 		}
 
@@ -152,7 +152,7 @@ void cg::ResourceBar::SetResourceBarSprite() {
 			if(resourceBarSprite.isValid()) { cegraph::Sprites::Delete(resourceBarSprite); }
 
 			cegraph::Sprites::Create(assetResourceBarHash, resourceBarSprite);
-			cegraph::Sprites::SetZOrders(resourceBarSprite, 80);
+			cegraph::Sprites::SetZOrders(resourceBarSprite, 20);
 			cegraph::Sprites::SetPositions(resourceBarSprite, offset);
 		}
 

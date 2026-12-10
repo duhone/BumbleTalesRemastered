@@ -77,24 +77,24 @@ cg::SBTrophyChapter::SBTrophyChapter() {
 	currPageNum = 0;
 
 	cegraph::Sprites::Create("ScrapbookTrophyBase1"_hash64, bgSprite);
-	cegraph::Sprites::SetZOrders(bgSprite, 0);
+	cegraph::Sprites::SetZOrders(bgSprite, 55);
 	cegraph::Sprites::SetPositions(bgSprite, glm::vec2(0, 144));
 
 	cegraph::Sprites::Create("ScrapbookTrophyNames"_hash64, trophyName);
-	cegraph::Sprites::SetZOrders(trophyName, 10);
+	cegraph::Sprites::SetZOrders(trophyName, 60);
 	cegraph::Sprites::SetPositions(trophyName, glm::vec2(42, 230));
 
 	cegraph::Sprites::Create("ScrapbookTags1"_hash64, scrapBookTags);
-	cegraph::Sprites::SetZOrders(scrapBookTags, 19);
+	cegraph::Sprites::SetZOrders(scrapBookTags, 69);
 	cegraph::Sprites::SetPositions(scrapBookTags, glm::vec2(14, 98));
 	cegraph::Sprites::SetFrames(scrapBookTags, 16);
 
 	cegraph::Sprites::Create("ScrapbookTags2"_hash64, pageTags);
-	cegraph::Sprites::SetZOrders(pageTags, 19);
+	cegraph::Sprites::SetZOrders(pageTags, 69);
 	cegraph::Sprites::SetPositions(pageTags, glm::vec2(482, 104));
 
 	cegraph::Sprites::Create("ScrapbookTrophyInfo"_hash64, trophyInfo);
-	cegraph::Sprites::SetZOrders(trophyInfo, 10);
+	cegraph::Sprites::SetZOrders(trophyInfo, 60);
 	cegraph::Sprites::SetPositions(trophyInfo, glm::vec2(68, 684));
 
 	selectedTrophy      = -1;
@@ -163,7 +163,7 @@ void cg::SBTrophyChapter::OnTrophyPressed(TrophyName tName) {
 void cg::SBTrophyChapter::SetupTrophies() {
 	// Create the trophy buttons
 	for(int i = 0; i < 36; i++) {
-		TrophyButton* tButton = new TrophyButton((TrophyName)i, 10);
+		TrophyButton* tButton = new TrophyButton((TrophyName)i, 60);
 		tButton->SetHasTrophy(trophies->GetTrophy((TrophyName)i));
 		tButton->OnClicked +=
 		    Utility::Delegate1<SBTrophyChapter, TrophyName>(this, &SBTrophyChapter::OnTrophyPressed);

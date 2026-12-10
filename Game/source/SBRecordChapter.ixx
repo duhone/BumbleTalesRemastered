@@ -71,11 +71,11 @@ cg::SBRecordChapter::SBRecordChapter() {
 	currPage    = NULL;
 
 	cegraph::Sprites::Create("ScrapbookTags2"_hash64, pageTags);
-	cegraph::Sprites::SetZOrders(pageTags, 19);
+	cegraph::Sprites::SetZOrders(pageTags, 69);
 	cegraph::Sprites::SetPositions(pageTags, glm::vec2(482, 104));
 
 	cegraph::Sprites::Create("ScrapbookTags1"_hash64, scrapBookTags);
-	cegraph::Sprites::SetZOrders(scrapBookTags, 19);
+	cegraph::Sprites::SetZOrders(scrapBookTags, 69);
 	cegraph::Sprites::SetPositions(scrapBookTags, glm::vec2(16, 98));
 	cegraph::Sprites::SetFrames(scrapBookTags, 16);
 

@@ -183,7 +183,8 @@ void cg::BuildingButtonControl::Render() {
 			m_fadeAlpha = std::min(m_fadeAlpha + c_fadeAlphaPerSecond * Timer::GetTimePassed(), 255.0f);
 		}
 
-		cegraph::Sprites::SetColors(buttonSprite, glm::u8vec4{255, 255, 255, (uint8_t)m_fadeAlpha});
+		auto a = (uint8_t)m_fadeAlpha;
+		cegraph::Sprites::SetColors(buttonSprite, glm::u8vec4{a, a, a, a});
 	}
 }
 
@@ -269,7 +270,7 @@ void cg::BuildingButtonControl::ShowBuildAnimation() {
 
 	m_fadeAlpha = 0.0f;
 	if(buttonSprite.isValid()) {
-		cegraph::Sprites::SetColors(buttonSprite, glm::u8vec4{255, 255, 255, 0});
+		cegraph::Sprites::SetColors(buttonSprite, glm::u8vec4{0, 0, 0, 0});
 	}
 }
 

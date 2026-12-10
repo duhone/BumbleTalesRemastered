@@ -78,18 +78,18 @@ cg::OptionsMenuView::OptionsMenuView(bool allowEraseData) {
 	eraseDataVisible = allowEraseData;
 
 	exitButton = new InputButton();
-	exitButton->SetSpriteAndBounds(102, 840, "OptionsButton_Exit2"_hash64, 40);
+	exitButton->SetSpriteAndBounds(102, 840, "OptionsButton_Exit2"_hash64, 90);
 	exitButton->OnClicked += CR::Utility::Delegate(this, &OptionsMenuView::OnExitButtonClicked);
 	exitButton->SetSound("shopopen"_hash64);
 
 	cegraph::Sprites::Create("OptionsHeader"_hash64, headerSprite);
 	cegraph::Sprites::SetPositions(headerSprite, glm::vec2(130, 46));
-	cegraph::Sprites::SetZOrders(headerSprite, 40);
+	cegraph::Sprites::SetZOrders(headerSprite, 90);
 
 	eraseDataButton = nullptr;
 	if(eraseDataVisible) {
 		eraseDataButton = new InputButton();
-		eraseDataButton->SetSpriteAndBounds(404, 16, "OptionsButton_EraseData"_hash64, 40);
+		eraseDataButton->SetSpriteAndBounds(404, 16, "OptionsButton_EraseData"_hash64, 90);
 		eraseDataButton->OnClicked += CR::Utility::Delegate(this, &OptionsMenuView::OnEraseDataButtonClicked);
 		eraseDataButton->SetSound("shopopen"_hash64);
 		cegraph::Sprites::SetPositions(headerSprite, glm::vec2(20, 46));
@@ -97,6 +97,7 @@ cg::OptionsMenuView::OptionsMenuView(bool allowEraseData) {
 
 	cegraph::Sprites::Create("OptionsBase"_hash64, menuBackground);
 	cegraph::Sprites::SetPositions(menuBackground, glm::vec2(0, 0));
+	cegraph::Sprites::SetZOrders(menuBackground, 50);
 
 	confirmEraseDialog = new ConfirmEraseDialog();
 	confirmEraseDialog->OnYes += CR::Utility::Delegate(this, &OptionsMenuView::OnConfirmEraseYes);

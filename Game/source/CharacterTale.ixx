@@ -108,8 +108,8 @@ cg::CharacterTale::CharacterTale(CharacterName characterName, int level) {
 
 	cegraph::Sprites::SetPositions(pageSprite, glm::vec2(18, 166));
 	cegraph::Sprites::SetPositions(lockedSprite, glm::vec2(78, 396));
-	cegraph::Sprites::SetZOrders(pageSprite, 40);
-	cegraph::Sprites::SetZOrders(lockedSprite, 40);
+	cegraph::Sprites::SetZOrders(pageSprite, 90);
+	cegraph::Sprites::SetZOrders(lockedSprite, 90);
 }
 
 cg::CharacterTale::~CharacterTale() {

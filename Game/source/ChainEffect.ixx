@@ -105,7 +105,8 @@ void cg::ChainEffect::Update() {
 
 	if(m_timeLeft <= c_fadeTime) {
 		float alpha = std::clamp(m_timeLeft / c_fadeTime, 0.0f, 1.0f);
-		cegraph::Sprites::SetColors(m_chainSprite, glm::u8vec4{255, 255, 255, static_cast<uint8_t>(255 * alpha)});
+		auto a = static_cast<uint8_t>(255 * alpha);
+		cegraph::Sprites::SetColors(m_chainSprite, glm::u8vec4{a, a, a, a});
 	}
 }
 

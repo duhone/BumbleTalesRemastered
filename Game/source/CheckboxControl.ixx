@@ -72,7 +72,7 @@ cg::CheckboxControl::~CheckboxControl() {
 }
 
 void cg::CheckboxControl::SetSpriteAndPosition(uint64_t spriteHash, int xLoc, int yLoc) {
-	SetSprite(spriteHash, 25);
+	SetSprite(spriteHash, 75);
 
 	CR::Engine::Graphics::Sprites::SetPositions(checkSprite, glm::vec2{xLoc, yLoc});
 }
@@ -87,7 +87,7 @@ void cg::CheckboxControl::SetButtonBounds(float left, float top, float width, fl
 }
 
 void cg::CheckboxControl::SetSpriteAndBounds(float left, float top, uint64_t spriteHash) {
-	SetSprite(spriteHash, 25);
+	SetSprite(spriteHash, 75);
 
 	glm::uvec2 size;
 	cegraph::Sprites::GetSizes(checkSprite, size);

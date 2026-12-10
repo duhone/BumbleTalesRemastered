@@ -65,13 +65,13 @@ using namespace cecore::Literals;
 
 cg::StoryRecords::StoryRecords() {
 	cegraph::Sprites::Create("ScrapbookRecordsBase1"_hash64, bgSprite);
-	cegraph::Sprites::SetZOrders(bgSprite, 20);
+	cegraph::Sprites::SetZOrders(bgSprite, 70);
 	cegraph::Sprites::SetPositions(bgSprite, glm::vec2{0, 152});
 
-	specialFont = new NumberFont("ScrapbookFont_Records1"_hash64, 30);
+	specialFont = new NumberFont("ScrapbookFont_Records1"_hash64, 80);
 	specialFont->SetAlignment(AlignFontRight);
 
-	smallNumFont = new NumberFont("ScrapbookFont_Records1"_hash64, 30);
+	smallNumFont = new NumberFont("ScrapbookFont_Records1"_hash64, 80);
 	smallNumFont->SetAlignment(AlignFontRight);
 }
 

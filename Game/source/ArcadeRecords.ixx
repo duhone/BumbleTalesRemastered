@@ -66,16 +66,16 @@ using namespace cecore::Literals;
 
 cg::ArcadeRecords::ArcadeRecords() {
 	cegraph::Sprites::Create("ScrapbookRecordsBase2"_hash64, bgSprite);
-	cegraph::Sprites::SetZOrders(bgSprite, 20);
+	cegraph::Sprites::SetZOrders(bgSprite, 70);
 	cegraph::Sprites::SetPositions(bgSprite, glm::vec2{0, 152});
 
-	bigNumFont = new NumberFont("ScrapbookFont_Records2"_hash64, 30);
+	bigNumFont = new NumberFont("ScrapbookFont_Records2"_hash64, 80);
 	bigNumFont->SetAlignment(AlignFontRight);
 
-	smallNumFont = new NumberFont("ScrapbookFont_Records1"_hash64, 30);
+	smallNumFont = new NumberFont("ScrapbookFont_Records1"_hash64, 80);
 	smallNumFont->SetAlignment(AlignFontRight);
 
-	timeDisplay = new TimeDisplay("ScrapbookFont_Records1"_hash64);
+	timeDisplay = new TimeDisplay("ScrapbookFont_Records1"_hash64, 90);
 }
 
 cg::ArcadeRecords::~ArcadeRecords() {

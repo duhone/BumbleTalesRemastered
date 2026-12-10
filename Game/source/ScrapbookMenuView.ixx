@@ -86,39 +86,39 @@ using namespace cecore::Literals;
 cg::ScrapbookMenuView::ScrapbookMenuView(bool wonGame) {
 	cegraph::Sprites::Create("ScrapbookBG"_hash64, baseSprite);
 	cegraph::Sprites::SetPositions(baseSprite, glm::vec2(0, 0));
-	cegraph::Sprites::SetZOrders(baseSprite, 0);
+	cegraph::Sprites::SetZOrders(baseSprite, 50);
 
 	cegraph::Sprites::Create("ScrapbookCategoryRim"_hash64, rimSprite);
 	cegraph::Sprites::SetPositions(rimSprite, glm::vec2(11, 13));
-	cegraph::Sprites::SetZOrders(rimSprite, 30);
+	cegraph::Sprites::SetZOrders(rimSprite, 80);
 
 	exitButton = new InputButton();
-	exitButton->SetSpriteAndBounds(224, 864, "ScrapbookButton_Exit"_hash64, 40);
+	exitButton->SetSpriteAndBounds(224, 864, "ScrapbookButton_Exit"_hash64, 90);
 	exitButton->OnClicked += Utility::Delegate(this, &ScrapbookMenuView::OnExitButtonClicked);
 	exitButton->SetSound("shopopen"_hash64);
 
 	prevButton = new InputButton();
-	prevButton->SetSpriteAndBounds(4, 864, "ScrapbookButton_LArrow"_hash64, 30);
+	prevButton->SetSpriteAndBounds(4, 864, "ScrapbookButton_LArrow"_hash64, 80);
 	prevButton->OnClicked += Utility::Delegate(this, &ScrapbookMenuView::OnPrevButtonClicked);
 	prevButton->SetSound("scrapbookpageturn1"_hash64);
 
 	nextButton = new InputButton();
-	nextButton->SetSpriteAndBounds(434, 864, "ScrapbookButton_RArrow"_hash64, 40);
+	nextButton->SetSpriteAndBounds(434, 864, "ScrapbookButton_RArrow"_hash64, 90);
 	nextButton->OnClicked += Utility::Delegate(this, &ScrapbookMenuView::OnNextButtonClicked);
 	nextButton->SetSound("scrapbookpageturn1"_hash64);
 
 	charactersButton = new InputButton();
-	charactersButton->SetSpriteAndBounds(2, 10, "ScrapbookButton_Characters"_hash64, 40);
+	charactersButton->SetSpriteAndBounds(2, 10, "ScrapbookButton_Characters"_hash64, 90);
 	charactersButton->OnClicked += Utility::Delegate(this, &ScrapbookMenuView::OnCharactersButtonClicked);
 	charactersButton->SetSound("shopopen"_hash64);
 
 	recordsButton = new InputButton();
-	recordsButton->SetSpriteAndBounds(212, 10, "ScrapbookButton_Records"_hash64, 40);
+	recordsButton->SetSpriteAndBounds(212, 10, "ScrapbookButton_Records"_hash64, 90);
 	recordsButton->OnClicked += Utility::Delegate(this, &ScrapbookMenuView::OnRecordsButtonClicked);
 	recordsButton->SetSound("shopopen"_hash64);
 
 	trophiesButton = new InputButton();
-	trophiesButton->SetSpriteAndBounds(422, 10, "ScrapbookButton_Trophies"_hash64, 40);
+	trophiesButton->SetSpriteAndBounds(422, 10, "ScrapbookButton_Trophies"_hash64, 90);
 	trophiesButton->OnClicked += Utility::Delegate(this, &ScrapbookMenuView::OnTrophiesButtonClicked);
 	trophiesButton->SetSound("shopopen"_hash64);
 

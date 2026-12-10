@@ -72,7 +72,7 @@ namespace {
 
 cg::ScrollNub::ScrollNub(int xLoc, int yLoc, int yRange) {
 	cegraph::Sprites::Create("ShopScrollCursor"_hash64, nubSprite);
-	cegraph::Sprites::SetZOrders(nubSprite, 60);
+	cegraph::Sprites::SetZOrders(nubSprite, 63);
 	cegraph::Sprites::SetVisibilities(nubSprite, true);
 
 	glm::uvec2 nubSize{};
@@ -115,7 +115,7 @@ void cg::ScrollNub::Update() {
 		ceinput::Regions::update(m_region, cecore::Rect2D<int32_t>{{0, 0}, c_screenSize});
 	} else {
 		ceinput::Regions::update(
-			m_region, cecore::Rect2D<int32_t>{{bounds.left, bounds.top}, {bounds.right, bounds.bottom}});
+		    m_region, cecore::Rect2D<int32_t>{{bounds.left, bounds.top}, {bounds.right, bounds.bottom}});
 	}
 }
 

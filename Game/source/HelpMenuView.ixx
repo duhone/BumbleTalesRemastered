@@ -72,22 +72,22 @@ cg::HelpMenuView::HelpMenuView(bool showCredits) {
 
 	howToPlayButton = new InputButton();
 	howToPlayButton->OnClicked += CR::Utility::Delegate(this, &HelpMenuView::OnHowToPlayClicked);
-	howToPlayButton->SetSpriteAndBounds(322, 864, "HelpButton_HowToPlay2"_hash64, 40);
+	howToPlayButton->SetSpriteAndBounds(322, 864, "HelpButton_HowToPlay2"_hash64, 90);
 	howToPlayButton->SetSound("shopopen"_hash64);
 
 	leftButton = new InputButton();
 	leftButton->OnClicked += CR::Utility::Delegate(this, &HelpMenuView::OnLeftClicked);
-	leftButton->SetSpriteAndBounds(4, 864, "ScrapbookButton_LArrow"_hash64, 40);
+	leftButton->SetSpriteAndBounds(4, 864, "ScrapbookButton_LArrow"_hash64, 90);
 	leftButton->SetSound("shopopen"_hash64);
 
 	rightButton = new InputButton();
 	rightButton->OnClicked += CR::Utility::Delegate(this, &HelpMenuView::OnRightClicked);
-	rightButton->SetSpriteAndBounds(442, 864, "ScrapbookButton_RArrow"_hash64, 40);
+	rightButton->SetSpriteAndBounds(442, 864, "ScrapbookButton_RArrow"_hash64, 90);
 	rightButton->SetSound("shopopen"_hash64);
 
 	cegraph::Sprites::Create("HelpInfoBG"_hash64, menuBackground);
 	cegraph::Sprites::SetPositions(menuBackground, glm::vec2(0, 0));
-	cegraph::Sprites::SetZOrders(menuBackground, 0);
+	cegraph::Sprites::SetZOrders(menuBackground, 50);
 
 	if(showCredits)
 		SetScreen(InfoHelpCredits);
@@ -125,6 +125,7 @@ void cg::HelpMenuView::SetCurrentSprite(uint64_t spriteHash) {
 	if(m_currScreenSprite.isValid()) { cegraph::Sprites::Delete(m_currScreenSprite); }
 	m_currScreenSpriteHash = spriteHash;
 	cegraph::Sprites::Create(spriteHash, m_currScreenSprite);
+	cegraph::Sprites::SetZOrders(m_currScreenSprite, 55);
 }
 
 void cg::HelpMenuView::SetScreen(HelpMenuScreenType screenType) {
@@ -164,7 +165,7 @@ void cg::HelpMenuView::SetScreen(HelpMenuScreenType screenType) {
 		rightButton->SetVisible(false);
 		leftButton->Disabled(true);
 		leftButton->SetVisible(false);
-		exitButton->SetSpriteAndBounds(4, 864, "HelpButton_MainMenu2"_hash64, 40);
+		exitButton->SetSpriteAndBounds(4, 864, "HelpButton_MainMenu2"_hash64, 90);
 		cegraph::Sprites::SetPositions(m_currScreenSprite, glm::vec2(8, 6));
 	} else {
 		howToPlayButton->Disabled(true);
@@ -186,7 +187,7 @@ void cg::HelpMenuView::SetScreen(HelpMenuScreenType screenType) {
 			rightButton->SetVisible(true);
 		}
 
-		exitButton->SetSpriteAndBounds(224, 864, "ScrapbookButton_Exit"_hash64, 40);
+		exitButton->SetSpriteAndBounds(224, 864, "ScrapbookButton_Exit"_hash64, 90);
 		cegraph::Sprites::SetPositions(m_currScreenSprite, glm::vec2(4, 6));
 	}
 }

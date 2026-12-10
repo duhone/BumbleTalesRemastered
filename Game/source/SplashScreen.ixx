@@ -94,7 +94,10 @@ void cg::SplashScreen::Update() {
 		SplashFinished();
 	}
 
-	if(isFade) { cegraph::Sprites::SetColors(splashSprite, glm::u8vec4(255, 255, 255, fadeAlpha)); }
+	if(isFade) {
+		auto a = (uint8_t)fadeAlpha;
+		cegraph::Sprites::SetColors(splashSprite, glm::u8vec4(a, a, a, a));
+	}
 }
 
 void cg::SplashScreen::Render() {
