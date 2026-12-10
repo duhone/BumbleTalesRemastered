@@ -125,4 +125,43 @@ target_link_libraries(BumbleTalesRemastered PUBLIC
 
 target_compile_definitions(BumbleTalesRemastered PRIVATE ASSETS_FOLDER="${root}/../Assets")
 
+# Deploy bundle: cmake --build --preset profile --target deploy
+# Creates <build>/deploy/<config>/ containing the exe, glslc.exe, and an Assets folder with the engine and
+# game assets merged, plus the flatbuffer schemas in Assets/Schemas. Also produces a zip next to it.
+find_program(CR_GLSLC glslc HINTS "$ENV{VULKAN_SDK}/Bin")
+file(GLOB CR_DEPLOY_SCHEMA_DIRS "${root}/../conjure/Engine/Packages/*/source/schemas")
+
+set(CR_DEPLOY_DIR "${CMAKE_BINARY_DIR}/deploy/$<CONFIG>")
+set(CR_DEPLOY_COMMANDS
+	COMMAND ${CMAKE_COMMAND} -E rm -rf "${CR_DEPLOY_DIR}"
+	COMMAND ${CMAKE_COMMAND} -E make_directory "${CR_DEPLOY_DIR}/Assets"
+	COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:BumbleTalesRemastered>" "${CR_DEPLOY_DIR}"
+	COMMAND ${CMAKE_COMMAND} -E copy_directory "${root}/../conjure/Assets" "${CR_DEPLOY_DIR}/Assets"
+	COMMAND ${CMAKE_COMMAND} -E copy_directory "${root}/../Assets" "${CR_DEPLOY_DIR}/Assets"
+)
+foreach(schemaDir ${CR_DEPLOY_SCHEMA_DIRS})
+	list(APPEND CR_DEPLOY_COMMANDS
+		COMMAND ${CMAKE_COMMAND} -E copy_directory "${schemaDir}" "${CR_DEPLOY_DIR}/Assets/Schemas")
+endforeach()
+if(CR_GLSLC)
+	list(APPEND CR_DEPLOY_COMMANDS
+		COMMAND ${CMAKE_COMMAND} -E copy "${CR_GLSLC}" "${CR_DEPLOY_DIR}")
+else()
+	message(WARNING "glslc not found (set VULKAN_SDK); the deploy bundle will not include glslc.exe")
+endif()
+list(APPEND CR_DEPLOY_COMMANDS
+	COMMAND ${CMAKE_COMMAND} -E chdir "${CR_DEPLOY_DIR}" ${CMAKE_COMMAND} -E tar cf "${CMAKE_BINARY_DIR}/deploy/BumbleTalesRemastered-$<CONFIG>.zip" --format=zip .
+)
+
+# Example (Profile build, keeps the console up):
+#   cmake --build --preset profile --target deploy
+# Output: <build>/deploy/Profile/ and <build>/deploy/BumbleTalesRemastered-Profile.zip
+add_custom_target(deploy
+	${CR_DEPLOY_COMMANDS}
+	DEPENDS BumbleTalesRemastered
+	COMMENT "Creating deploy bundle in ${CR_DEPLOY_DIR}"
+	VERBATIM
+)
+set_target_properties(deploy PROPERTIES FOLDER "Game")
+
 endblock()
