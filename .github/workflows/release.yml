@@ -1,0 +1,105 @@
+name: Release
+
+# Publishing a GitHub release sets the app version from the tag, builds the Final config and attaches the deploy bundle
+# (exe + glslc + merged Assets) as a zip that can be unzipped and played. The version bump is then committed to the default branch.
+# "Run workflow" builds the same zip and uploads it as a workflow artifact instead, for testing.
+on:
+  release:
+    types: [ published ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: windows-latest
+
+    steps:
+    # conjure is a relative-URL submodule (../conjure). If that repo is private, the default token can't read it and
+    # a personal access token must be passed here with `token:`.
+    - uses: actions/checkout@v7.0.1
+      with:
+        submodules: recursive
+        lfs: true
+
+    # The release tag (v0.25.0 or 0.25.0) is the source of truth for the app version.
+    # It is written into app.cmake for this build, and committed back to the default branch by the bump job.
+    - name: Set app version from tag
+      if: github.event_name == 'release'
+      shell: pwsh
+      run: ./.github/scripts/set-app-version.ps1 -Tag "${{ github.event.release.tag_name }}"
+
+    - name: Install CMake 4.5
+      uses: lukka/get-cmake@v4.5.0
+      with:
+        cmakeVersion: "~4.5.0"
+
+    - name: Set up MSVC environment
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: x64
+
+    # The deploy bundle ships glslc.exe because shaders are compiled at runtime.
+    - name: Install Vulkan SDK
+      shell: pwsh
+      run: |
+        Invoke-WebRequest -Uri "https://sdk.lunarg.com/sdk/download/latest/windows/vulkan-sdk.exe" -OutFile "$env:RUNNER_TEMP\vulkan-sdk.exe"
+        & "$env:RUNNER_TEMP\vulkan-sdk.exe" --accept-licenses --default-answer --confirm-command install com.lunarg.vulkan.core
+        if ($LASTEXITCODE -ne 0) { throw "Vulkan SDK install failed" }
+        $sdk = Get-ChildItem C:\VulkanSDK | Sort-Object Name -Descending | Select-Object -First 1
+        "VULKAN_SDK=$($sdk.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+    - name: Configure CMake
+      run: cmake --preset windows-x64 -B ${{ github.workspace }}/build
+
+    - name: Build deploy bundle
+      run: cmake --build ${{ github.workspace }}/build --config Final --target deploy
+
+    - name: Name the zip
+      id: package
+      shell: pwsh
+      run: |
+        $tag = if ("${{ github.event_name }}" -eq "release") { "${{ github.event.release.tag_name }}" } else { "${{ github.sha }}".Substring(0, 7) }
+        $name = "BumbleTalesRemastered-$tag-win-x64.zip"
+        Copy-Item "${{ github.workspace }}/build/deploy/BumbleTalesRemastered-Final.zip" $name
+        "name=$name" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+    - name: Attach zip to release
+      if: github.event_name == 'release'
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh release upload "${{ github.event.release.tag_name }}" "${{ steps.package.outputs.name }}" --clobber
+
+    - name: Upload workflow artifact
+      if: github.event_name != 'release'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ steps.package.outputs.name }}
+        path: ${{ steps.package.outputs.name }}
+
+  # Records the released version on the default branch so app.cmake always matches the latest release.
+  bump:
+    needs: deploy
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+      with:
+        ref: ${{ github.event.repository.default_branch }}
+
+    - name: Set app version from tag
+      shell: pwsh
+      run: ./.github/scripts/set-app-version.ps1 -Tag "${{ github.event.release.tag_name }}"
+
+    - name: Commit and push
+      run: |
+        if git diff --quiet Game/build/app.cmake; then
+          echo "app.cmake already at ${{ github.event.release.tag_name }}"
+          exit 0
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -m "Bump app version to ${{ github.event.release.tag_name }}" Game/build/app.cmake
+        git push
