@@ -8,6 +8,7 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
 project (BumbleTales LANGUAGES CXX C)
   
+include (${root}/Game/build/app.cmake)
 include (${root}/conjure/common.cmake)
 include (${root}/conjure/3rdParty/build/build.cmake)
 include (${root}/conjure/Engine/build/build.cmake)
